@@ -9,7 +9,8 @@ public sealed class StockTransaction(
     InventoryDbContext context,
     IUnitOfWork unitOfWork) : IStockTransaction, IPersistenceService
 {
-    private const int _maxAttempts = 4;
+    private const int _maxAttempts = 12;
+    private const int _backoffStepMilliseconds = 20;
 
     public async Task<T> RunAsync<T>(
         Func<CancellationToken, Task<T>> work,
@@ -27,6 +28,10 @@ public sealed class StockTransaction(
             catch (DbUpdateException exception) when (attempt < _maxAttempts && IsCollision(exception))
             {
                 context.ChangeTracker.Clear();
+
+                // A random wait keeps the losers from colliding again all at once
+                var delay = Random.Shared.Next(_backoffStepMilliseconds * attempt);
+                await Task.Delay(delay, ct);
             }
         }
     }
