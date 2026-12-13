@@ -1,2 +1,2 @@
 # novacore-inventory-service
-Centralized inventory management service for NovaCore, providing stock tracking, warehouse management, inventory transactions, reservations, and stock availability across multiple locations.
+Centralized product management service for NovaCore, providing product catalog management, product information, categorization, variants, attributes, and pricing-related data.

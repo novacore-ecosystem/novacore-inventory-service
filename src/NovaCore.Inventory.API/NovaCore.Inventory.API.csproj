@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\NovaCore.Inventory.Application\NovaCore.Inventory.Application.csproj" />
+    <ProjectReference Include="..\NovaCore.Inventory.Infrastructure\NovaCore.Inventory.Infrastructure.csproj" />
+    <ProjectReference Include="..\NovaCore.Inventory.Persistence\NovaCore.Inventory.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NovaCore.BuildingBlock.Observability.Logging" />
+    <PackageReference Include="NovaCore.BuildingBlock.Observability.Logging.Seq" />
+    <PackageReference Include="NovaCore.BuildingBlock.Observability.Tracing" />
+    <PackageReference Include="NovaCore.BuildingBlock.Web" />
+    <PackageReference Include="NovaCore.BuildingBlock.Web.Swagger" />
+    <PackageReference Include="NovaCore.BuildingBlock.Web.DeadLetters" />
+    <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy.Web" />
+    <PackageReference Include="NovaCore.BuildingBlock.Vault" />
+    <PackageReference Include="Carter" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+  </ItemGroup>
+
+</Project>
