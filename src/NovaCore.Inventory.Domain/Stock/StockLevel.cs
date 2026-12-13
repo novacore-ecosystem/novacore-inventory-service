@@ -191,18 +191,30 @@ public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
 
     #endregion
 
+    /// <summary>
+    /// Refuses a quantity below one.
+    /// </summary>
+    /// <param name="quantity">Quantity</param>
     private static void EnsurePositive(int quantity)
     {
         if (quantity <= 0)
             throw ExceptionFactory.InvalidRange("Quantities must be at least one.");
     }
 
+    /// <summary>
+    /// Refuses taking more than is free.
+    /// </summary>
+    /// <param name="quantity">Quantity</param>
     private void EnsureAvailable(int quantity)
     {
         if (quantity > Available)
             throw ExceptionFactory.InvalidState($"Only {Available} available.");
     }
 
+    /// <summary>
+    /// Refuses taking more than is set aside.
+    /// </summary>
+    /// <param name="quantity">Quantity</param>
     private void EnsureReserved(int quantity)
     {
         if (quantity > Reserved)

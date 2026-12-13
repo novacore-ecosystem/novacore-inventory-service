@@ -147,6 +147,11 @@ public sealed class StockDocument : AggregateRoot<Guid>, IAuditable
             throw ExceptionFactory.InvalidRange("Quantities must be at least one; only adjustments may be negative.");
     }
 
+    /// <summary>
+    /// Start of the number of a document.
+    /// </summary>
+    /// <param name="type">Type</param>
+    /// <returns>The prefix</returns>
     private static string ToPrefix(DocumentType type)
         => type switch
         {

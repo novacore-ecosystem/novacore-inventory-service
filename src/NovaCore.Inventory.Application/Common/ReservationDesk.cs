@@ -270,6 +270,12 @@ public sealed class ReservationDesk(
         return plan with { Shortages = [.. unknown, .. plan.Shortages] };
     }
 
+    /// <summary>
+    /// Describes why the ledger is written.
+    /// </summary>
+    /// <param name="reference">Reference</param>
+    /// <param name="note">Note</param>
+    /// <returns>The context</returns>
     private MovementContext Context(
         string reference,
         string? note)
@@ -278,5 +284,9 @@ public sealed class ReservationDesk(
             Now(),
             note);
 
+    /// <summary>
+    /// Current time.
+    /// </summary>
+    /// <returns>UTC time</returns>
     private DateTime Now() => timeProvider.GetUtcNow().UtcDateTime;
 }
