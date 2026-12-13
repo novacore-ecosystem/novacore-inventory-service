@@ -1,0 +1,34 @@
+using NovaCore.Inventory.Application.Abstractions.Persistence;
+using NovaCore.Inventory.Application.Common.Permissions;
+using NovaCore.Inventory.Application.Features.Counts.Common;
+using NovaCore.Inventory.Application.Features.Counts.Queries.SearchCounts;
+using NovaCore.Inventory.Domain.Counts;
+
+namespace NovaCore.Inventory.API.Endpoints.Counts;
+
+public sealed class SearchCountsEndpoint : ICarterModule
+{
+    public void AddRoutes(IEndpointRouteBuilder app)
+    {
+        app.MapGet("/counts", async (
+            [FromQuery] CountStatus? status,
+            [FromQuery] int? page,
+            [FromQuery] int? pageSize,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var filter = new CountFilter(
+                status,
+                page ?? 1,
+                pageSize ?? 20);
+            var query = new SearchCountsQuery(filter);
+            var result = await sender.Send(query, ct);
+            return ApiResponse<PaginatedResult<CountDto>>.Ok(result);
+        })
+        .WithTags("Counts")
+        .RequirePermissions(InventoryPermissions.Stock.View)
+        .WithSummary("Inventory_SearchCounts")
+        .WithDisplayName("Search Counts API")
+        .Produces<ApiResponse<PaginatedResult<CountDto>>>();
+    }
+}
