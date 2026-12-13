@@ -20,9 +20,9 @@
     <PackageReference Include="NovaCore.BuildingBlock.Caching.Redis" />
     <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy" />
     <PackageReference Include="NovaCore.BuildingBlock.MultiTenancy.Grpc" />
+    <PackageReference Include="NovaCore.BuildingBlock.Grpc" />
     <PackageReference Include="NovaCore.BuildingBlock.Contract" />
     <PackageReference Include="NovaCore.BuildingBlock.Contract.Grpc" />
-    <PackageReference Include="NovaCore.BuildingBlock.Grpc" />
     <PackageReference Include="MongoDB.Driver" />
   </ItemGroup>
 
