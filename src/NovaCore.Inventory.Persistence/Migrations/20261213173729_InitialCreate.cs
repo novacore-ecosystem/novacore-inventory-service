@@ -327,13 +327,6 @@ namespace NovaCore.Inventory.Persistence.Migrations
                 table: "warehouses",
                 column: "code",
                 unique: true);
-
-            migrationBuilder.CreateIndex(
-                name: "ix_warehouses_is_default",
-                table: "warehouses",
-                column: "is_default",
-                unique: true,
-                filter: "is_default = true");
         }
 
         /// <inheritdoc />

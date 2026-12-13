@@ -620,11 +620,6 @@ namespace NovaCore.Inventory.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_warehouses_code");
 
-                    b.HasIndex("IsDefault")
-                        .IsUnique()
-                        .HasDatabaseName("ix_warehouses_is_default")
-                        .HasFilter("is_default = true");
-
                     b.ToTable("warehouses", (string)null);
                 });
 

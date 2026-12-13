@@ -25,9 +25,6 @@ public sealed class WarehouseConfig : IEntityTypeConfiguration<Warehouse>
 
         builder.HasIndex(x => x.Code)
             .IsUnique();
-        builder.HasIndex(x => x.IsDefault)
-            .IsUnique()
-            .HasFilter("is_default = true");
 
         builder.ConfigureCommonFields();
     }

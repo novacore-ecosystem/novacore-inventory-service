@@ -16,7 +16,9 @@ public sealed class WarehouseStore(InventoryDbContext context) : IWarehouseStore
     public async Task<Warehouse?> FindDefaultAsync(CancellationToken ct = default)
     {
         return await context.Warehouses
-            .FirstOrDefaultAsync(x => x.IsDefault, ct);
+            .Where(x => x.IsDefault)
+            .OrderBy(x => x.Code)
+            .FirstOrDefaultAsync(ct);
     }
 
     public async Task<IReadOnlyList<Warehouse>> ListAsync(CancellationToken ct = default)

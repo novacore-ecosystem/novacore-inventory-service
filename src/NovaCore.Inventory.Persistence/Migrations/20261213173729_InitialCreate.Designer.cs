@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace NovaCore.Inventory.Persistence.Migrations
 {
     [DbContext(typeof(InventoryDbContext))]
-    [Migration("20261213173628_InitialCreate")]
+    [Migration("20261213173729_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -622,11 +622,6 @@ namespace NovaCore.Inventory.Persistence.Migrations
                     b.HasIndex("Code")
                         .IsUnique()
                         .HasDatabaseName("ix_warehouses_code");
-
-                    b.HasIndex("IsDefault")
-                        .IsUnique()
-                        .HasDatabaseName("ix_warehouses_is_default")
-                        .HasFilter("is_default = true");
 
                     b.ToTable("warehouses", (string)null);
                 });
