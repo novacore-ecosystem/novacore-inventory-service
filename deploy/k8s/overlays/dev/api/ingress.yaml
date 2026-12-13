@@ -1,0 +1,56 @@
+# Only the REST routes are public; health and Swagger stay inside the cluster
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: inventory-service
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: ["inventory.dev.example.com"]
+      secretName: inventory-service-tls
+  rules:
+    - host: inventory.dev.example.com
+      http:
+        paths:
+          - path: /warehouses
+            pathType: Prefix
+            backend:
+              service:
+                name: inventory-service
+                port:
+                  name: http
+          - path: /stock
+            pathType: Prefix
+            backend:
+              service:
+                name: inventory-service
+                port:
+                  name: http
+          - path: /documents
+            pathType: Prefix
+            backend:
+              service:
+                name: inventory-service
+                port:
+                  name: http
+          - path: /counts
+            pathType: Prefix
+            backend:
+              service:
+                name: inventory-service
+                port:
+                  name: http
+          - path: /reservations
+            pathType: Prefix
+            backend:
+              service:
+                name: inventory-service
+                port:
+                  name: http
+          - path: /deadletters
+            pathType: Prefix
+            backend:
+              service:
+                name: inventory-service
+                port:
+                  name: http
