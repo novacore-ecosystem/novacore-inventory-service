@@ -34,7 +34,8 @@ public sealed class CreateWarehouseHandler(
             request.Code,
             request.Name,
             request.Address);
-        if (await warehouseStore.IsCodeTakenAsync(warehouse.Code, ct))
+        var isCodeTaken = await warehouseStore.IsCodeTakenAsync(warehouse.Code, ct);
+        if (isCodeTaken)
             throw new ConflictException($"Warehouse code {warehouse.Code} is already in use.");
 
         warehouseStore.Add(warehouse);
