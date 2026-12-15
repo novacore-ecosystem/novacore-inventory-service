@@ -9,7 +9,7 @@ using NovaCore.Inventory.DbMigrator.Hosting;
 using NovaCore.Inventory.Infrastructure.Tenancy;
 using NovaCore.Inventory.Persistence.Engine;
 
-var environmentName = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT") ?? "Production";
+var environmentName = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT") ?? "Development";
 var configuration = ConfigurationEngine.BuildConfiguration(environmentName);
 var services = ConfigurationEngine.BuildServices(configuration);
 services.AddMigration(
