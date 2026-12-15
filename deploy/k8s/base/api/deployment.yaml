@@ -50,7 +50,7 @@ spec:
             - configMapRef:
                 name: inventory-service-vault
           env:
-            - name: VAULT_TOKEN
+            - name: Vault__Token
               valueFrom:
                 secretKeyRef:
                   name: inventory-service-vault-token
