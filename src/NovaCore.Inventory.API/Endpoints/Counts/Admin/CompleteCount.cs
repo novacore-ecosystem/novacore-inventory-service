@@ -1,25 +1,25 @@
 using NovaCore.Inventory.Application.Common.Permissions;
-using NovaCore.Inventory.Application.Features.Documents.Commands.CancelDocument;
+using NovaCore.Inventory.Application.Features.Counts.Commands.CompleteCount;
 
-namespace NovaCore.Inventory.API.Endpoints.Documents;
+namespace NovaCore.Inventory.API.Endpoints.Counts.Admin;
 
-public sealed class CancelDocumentEndpoint : ICarterModule
+public sealed class CompleteCountEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/documents/{id:guid}/cancel", async (
+        app.MapPost("/admin/counts/{id:guid}/complete", async (
             [FromRoute] Guid id,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
-            var command = new CancelDocumentCommand(id);
+            var command = new CompleteCountCommand(id);
             await sender.Send(command, ct);
             return ApiResponse<bool>.Ok(true);
         })
-        .WithTags("Documents")
+        .WithTags("Counts (Admin)")
         .RequirePermissions(InventoryPermissions.Stock.Manage)
-        .WithSummary("Inventory_CancelDocument")
-        .WithDisplayName("Cancel Document API")
+        .WithSummary("Inventory_CompleteCount")
+        .WithDisplayName("Complete Count API")
         .Produces<ApiResponse<bool>>();
     }
 }

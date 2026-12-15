@@ -2,7 +2,7 @@ using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Reservations.Commands.ReleaseReservation;
 using NovaCore.Inventory.Domain.Reservations;
 
-namespace NovaCore.Inventory.API.Endpoints.Reservations;
+namespace NovaCore.Inventory.API.Endpoints.Reservations.Admin;
 
 public sealed record ReleaseReservationRequest(string? Reason);
 
@@ -10,7 +10,7 @@ public sealed class ReleaseReservationEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/reservations/{reference}/release", async (
+        app.MapPost("/admin/reservations/{reference}/release", async (
             [FromRoute] string reference,
             [FromBody] ReleaseReservationRequest request,
             [FromServices] ISender sender,
@@ -20,7 +20,7 @@ public sealed class ReleaseReservationEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<bool>.Ok(true);
         })
-        .WithTags("Reservations")
+        .WithTags("Reservations (Admin)")
         .RequirePermissions(InventoryPermissions.Reservation.Manage)
         .WithSummary("Inventory_ReleaseReservation")
         .WithDisplayName("Release Reservation API")

@@ -2,7 +2,7 @@ using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Documents.Commands.CreateDocument;
 using NovaCore.Inventory.Domain.Documents;
 
-namespace NovaCore.Inventory.API.Endpoints.Documents;
+namespace NovaCore.Inventory.API.Endpoints.Documents.Admin;
 
 public sealed record CreateDocumentRequest(
     DocumentType Type,
@@ -16,7 +16,7 @@ public sealed class CreateDocumentEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/documents", async (
+        app.MapPost("/admin/documents", async (
             [FromBody] CreateDocumentRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
@@ -31,7 +31,7 @@ public sealed class CreateDocumentEndpoint : ICarterModule
             var id = await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("Documents")
+        .WithTags("Documents (Admin)")
         .RequirePermissions(InventoryPermissions.Stock.Manage)
         .WithSummary("Inventory_CreateDocument")
         .WithDisplayName("Create Document API")

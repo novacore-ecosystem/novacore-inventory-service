@@ -1,7 +1,7 @@
 using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Counts.Commands.StartCount;
 
-namespace NovaCore.Inventory.API.Endpoints.Counts;
+namespace NovaCore.Inventory.API.Endpoints.Counts.Admin;
 
 public sealed record StartCountRequest(
     Guid WarehouseId,
@@ -12,7 +12,7 @@ public sealed class StartCountEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/counts", async (
+        app.MapPost("/admin/counts", async (
             [FromBody] StartCountRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
@@ -24,7 +24,7 @@ public sealed class StartCountEndpoint : ICarterModule
             var id = await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("Counts")
+        .WithTags("Counts (Admin)")
         .RequirePermissions(InventoryPermissions.Stock.Manage)
         .WithSummary("Inventory_StartCount")
         .WithDisplayName("Start Count API")

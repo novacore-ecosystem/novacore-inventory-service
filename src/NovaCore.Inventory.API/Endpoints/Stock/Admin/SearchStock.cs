@@ -2,13 +2,13 @@ using NovaCore.Inventory.Application.Abstractions.Persistence;
 using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Stock.Queries.SearchStock;
 
-namespace NovaCore.Inventory.API.Endpoints.Stock;
+namespace NovaCore.Inventory.API.Endpoints.Stock.Admin;
 
 public sealed class SearchStockEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/stock", async (
+        app.MapGet("/admin/stock", async (
             [FromQuery] string? text,
             [FromQuery] Guid? warehouseId,
             [FromQuery] bool? lowOnly,
@@ -27,7 +27,7 @@ public sealed class SearchStockEndpoint : ICarterModule
             var result = await sender.Send(query, ct);
             return ApiResponse<PaginatedResult<StockRow>>.Ok(result);
         })
-        .WithTags("Stock")
+        .WithTags("Stock (Admin)")
         .RequirePermissions(InventoryPermissions.Stock.View)
         .WithSummary("Inventory_SearchStock")
         .WithDisplayName("Search Stock API")

@@ -4,13 +4,13 @@ using NovaCore.Inventory.Application.Features.Counts.Common;
 using NovaCore.Inventory.Application.Features.Counts.Queries.SearchCounts;
 using NovaCore.Inventory.Domain.Counts;
 
-namespace NovaCore.Inventory.API.Endpoints.Counts;
+namespace NovaCore.Inventory.API.Endpoints.Counts.Admin;
 
 public sealed class SearchCountsEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/counts", async (
+        app.MapGet("/admin/counts", async (
             [FromQuery] CountStatus? status,
             [FromQuery] int? page,
             [FromQuery] int? pageSize,
@@ -25,7 +25,7 @@ public sealed class SearchCountsEndpoint : ICarterModule
             var result = await sender.Send(query, ct);
             return ApiResponse<PaginatedResult<CountDto>>.Ok(result);
         })
-        .WithTags("Counts")
+        .WithTags("Counts (Admin)")
         .RequirePermissions(InventoryPermissions.Stock.View)
         .WithSummary("Inventory_SearchCounts")
         .WithDisplayName("Search Counts API")

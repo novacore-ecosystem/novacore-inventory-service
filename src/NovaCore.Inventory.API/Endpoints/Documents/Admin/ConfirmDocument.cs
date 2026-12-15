@@ -1,13 +1,13 @@
 using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Documents.Commands.ConfirmDocument;
 
-namespace NovaCore.Inventory.API.Endpoints.Documents;
+namespace NovaCore.Inventory.API.Endpoints.Documents.Admin;
 
 public sealed class ConfirmDocumentEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/documents/{id:guid}/confirm", async (
+        app.MapPost("/admin/documents/{id:guid}/confirm", async (
             [FromRoute] Guid id,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
@@ -16,7 +16,7 @@ public sealed class ConfirmDocumentEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<bool>.Ok(true);
         })
-        .WithTags("Documents")
+        .WithTags("Documents (Admin)")
         .RequirePermissions(InventoryPermissions.Stock.Manage)
         .WithSummary("Inventory_ConfirmDocument")
         .WithDisplayName("Confirm Document API")
