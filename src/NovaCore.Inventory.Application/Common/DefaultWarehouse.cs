@@ -1,6 +1,5 @@
 using Microsoft.Extensions.Options;
 
-using NovaCore.Inventory.Application.Abstractions.Persistence;
 
 namespace NovaCore.Inventory.Application.Common;
 

@@ -1,5 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-
 namespace NovaCore.Inventory.Application.Features.Warehouses.Commands.UpdateWarehouse;
 
 public sealed class UpdateWarehouseHandler(

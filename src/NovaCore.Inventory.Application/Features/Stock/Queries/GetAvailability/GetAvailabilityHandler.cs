@@ -1,5 +1,3 @@
-using NovaCore.Inventory.Application.Common;
-
 namespace NovaCore.Inventory.Application.Features.Stock.Queries.GetAvailability;
 
 public sealed class GetAvailabilityHandler(

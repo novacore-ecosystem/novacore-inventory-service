@@ -2,7 +2,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 using NovaCore.BuildingBlock.Application;
-using NovaCore.Inventory.Application.Common;
 using NovaCore.Inventory.Application.Features.Documents.Common;
 
 namespace NovaCore.Inventory.Application;
