@@ -21,7 +21,10 @@ public class ReservationDeskTests
         var desk = Desk();
 
         await desk.HoldAsync(Reference, Wanted(3), default);
-        var again = await desk.HoldAsync(Reference, Wanted(3), default);
+        var again = await desk.HoldAsync(
+            Reference,
+            Wanted(3),
+            default);
 
         again.Success.ShouldBeTrue();
         level.Reserved.ShouldBe(3);
@@ -33,11 +36,23 @@ public class ReservationDeskTests
         var level = Stocked(2);
         var desk = Desk();
 
-        var refused = await desk.HoldAsync(Reference, Wanted(3), default);
+        var refused = await desk.HoldAsync(
+            Reference,
+            Wanted(3),
+            default);
         _stock.Reservations[0].Status.ShouldBe(ReservationStatus.Failed);
 
-        level.Add(MovementType.Receipt, 1, new MovementContext("receipt", DateTime.UtcNow, null));
-        var accepted = await desk.HoldAsync(Reference, Wanted(3), default);
+        level.Add(
+            MovementType.Receipt,
+            1,
+            new MovementContext(
+                "receipt",
+                DateTime.UtcNow,
+                null));
+        var accepted = await desk.HoldAsync(
+            Reference,
+            Wanted(3),
+            default);
 
         refused.Shortages.ShouldHaveSingleItem().Available.ShouldBe(2);
         accepted.Success.ShouldBeTrue();
@@ -51,8 +66,16 @@ public class ReservationDeskTests
         var desk = Desk();
 
         await desk.HoldAsync(Reference, Wanted(2), default);
-        await desk.DeductAsync(Reference, Wanted(2), null, default);
-        await desk.DeductAsync(Reference, Wanted(2), null, default);
+        await desk.DeductAsync(
+            Reference,
+            Wanted(2),
+            null,
+            default);
+        await desk.DeductAsync(
+            Reference,
+            Wanted(2),
+            null,
+            default);
 
         level.OnHand.ShouldBe(3);
         level.Reserved.ShouldBe(0);
@@ -64,9 +87,19 @@ public class ReservationDeskTests
         var level = Stocked(5);
         var desk = Desk();
 
-        await desk.DeductAsync(Reference, Wanted(2), null, default);
-        await desk.CancelAsync(Reference, "changed my mind", default);
-        await desk.CancelAsync(Reference, "changed my mind", default);
+        await desk.DeductAsync(
+            Reference,
+            Wanted(2),
+            null,
+            default);
+        await desk.CancelAsync(
+            Reference,
+            "changed my mind",
+            default);
+        await desk.CancelAsync(
+            Reference,
+            "changed my mind",
+            default);
 
         level.OnHand.ShouldBe(5);
         _stock.Reservations[0].Status.ShouldBe(ReservationStatus.Released);
@@ -79,7 +112,10 @@ public class ReservationDeskTests
         var desk = Desk();
 
         await desk.CancelAsync(Reference, null, default);
-        var late = await desk.HoldAsync(Reference, Wanted(1), default);
+        var late = await desk.HoldAsync(
+            Reference,
+            Wanted(1),
+            default);
 
         late.Success.ShouldBeFalse();
         level.Reserved.ShouldBe(0);
@@ -91,7 +127,11 @@ public class ReservationDeskTests
         Item(tracksStock: false);
         var desk = Desk();
 
-        var result = await desk.DeductAsync(Reference, Wanted(100), null, default);
+        var result = await desk.DeductAsync(
+            Reference,
+            Wanted(100),
+            null,
+            default);
 
         result.Success.ShouldBeTrue();
         _stock.Movements.ShouldBeEmpty();
@@ -102,13 +142,18 @@ public class ReservationDeskTests
     {
         var desk = Desk();
 
-        var result = await desk.DeductAsync(Reference, Wanted(1), null, default);
+        var result = await desk.DeductAsync(
+            Reference,
+            Wanted(1),
+            null,
+            default);
 
         result.Success.ShouldBeFalse();
         _stock.Reservations.ShouldBeEmpty();
     }
 
-    private IReadOnlyList<Demand> Wanted(int quantity) => [new(_variantId, quantity)];
+    private IReadOnlyList<Demand> Wanted(
+        int quantity) => [new(_variantId, quantity)];
 
     private StockLevel Stocked(int quantity)
     {
@@ -118,7 +163,13 @@ public class ReservationDeskTests
         warehouse.MarkDefault(true);
         _stock.Add(warehouse);
         var level = StockLevel.Create(warehouse.Id, _variantId);
-        level.Add(MovementType.Receipt, quantity, new MovementContext("receipt", DateTime.UtcNow, null));
+        level.Add(
+            MovementType.Receipt,
+            quantity,
+            new MovementContext(
+                "receipt",
+                DateTime.UtcNow,
+                null));
         _stock.Add(level);
 
         return level;

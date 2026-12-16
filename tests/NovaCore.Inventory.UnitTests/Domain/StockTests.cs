@@ -6,7 +6,9 @@ namespace NovaCore.Inventory.UnitTests.Domain;
 
 public class StockTests
 {
-    private static readonly MovementContext _context = new("test", DateTime.UtcNow);
+    private static readonly MovementContext _context = new(
+        "test",
+        DateTime.UtcNow);
 
     [Fact]
     public void Reserved_stock_cannot_be_sold_twice()
@@ -31,7 +33,9 @@ public class StockTests
             main.WarehouseId);
 
         plan.IsComplete.ShouldBeTrue();
-        plan.Allocations.Select(x => (x.Level, x.Quantity)).ShouldBe([(main, 2), (other, 3)]);
+        plan.Allocations
+            .Select(x => (x.Level, x.Quantity))
+            .ShouldBe([(main, 2), (other, 3)]);
     }
 
     [Fact]
@@ -45,11 +49,16 @@ public class StockTests
             new ComponentData(haircut.Id, 1));
         var items = new[] { wax, haircut, combo }.ToDictionary(x => x.Id);
 
-        var (counted, unknown) = StockAllocator.Expand([new Demand(combo.Id, 3)], items);
+        var (counted, unknown) = StockAllocator.Expand(
+            [new Demand(combo.Id, 3)],
+            items);
         var availability = Availability.Of(
             combo,
             items,
-            new Dictionary<Guid, int> { [wax.Id] = 7 });
+            new Dictionary<Guid, int>
+            {
+                [wax.Id] = 7,
+            });
 
         unknown.ShouldBeEmpty();
         counted.ShouldBe([new Demand(wax.Id, 6)]);
@@ -60,13 +69,23 @@ public class StockTests
     public void A_variant_that_is_not_counted_has_no_quantity()
     {
         var haircut = Item(tracksStock: false);
-        var items = new Dictionary<Guid, StockItem> { [haircut.Id] = haircut };
+        var items = new Dictionary<Guid, StockItem>
+        {
+            [haircut.Id] = haircut,
+        };
 
-        var (counted, unknown) = StockAllocator.Expand([new Demand(haircut.Id, 1)], items);
+        var (counted, unknown) = StockAllocator.Expand(
+            [new Demand(haircut.Id, 1)],
+            items);
 
         counted.ShouldBeEmpty();
         unknown.ShouldBeEmpty();
-        Availability.Of(haircut, items, new Dictionary<Guid, int>()).IsTracked.ShouldBeFalse();
+        Availability.Of(
+            haircut,
+            items,
+            new Dictionary<Guid, int>())
+            .IsTracked
+            .ShouldBeFalse();
     }
 
     [Fact]
@@ -87,7 +106,10 @@ public class StockTests
         var count = StockCount.Start(
             Guid.NewGuid(),
             note: null,
-            new Dictionary<Guid, int> { [variantId] = 10 });
+            new Dictionary<Guid, int>
+            {
+                [variantId] = 10,
+            });
 
         count.Record(variantId, 8);
 
