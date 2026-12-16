@@ -1,10 +1,6 @@
-using MediatR;
-
 using NovaCore.BuildingBlock.Contract.Orders.Events;
 using NovaCore.Inventory.Application.Features.Reservations.Commands.HoldStock;
 using NovaCore.Inventory.Domain.Stock;
-using NovaCore.Inventory.Infrastructure.Messaging.Configuration;
-using NovaCore.Inventory.Infrastructure.Tenancy;
 
 namespace NovaCore.Inventory.Infrastructure.Messaging.Consumers;
 

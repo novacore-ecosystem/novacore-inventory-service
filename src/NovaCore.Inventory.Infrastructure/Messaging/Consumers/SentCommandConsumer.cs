@@ -1,9 +1,7 @@
 using System.Text.Json;
 
-using MediatR;
 
 using NovaCore.BuildingBlock.Messaging.Abstractions;
-using NovaCore.Inventory.Infrastructure.Tenancy;
 
 namespace NovaCore.Inventory.Infrastructure.Messaging.Consumers;
 

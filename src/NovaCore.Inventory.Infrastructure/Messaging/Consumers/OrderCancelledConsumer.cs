@@ -1,9 +1,5 @@
-using MediatR;
-
 using NovaCore.BuildingBlock.Contract.Orders.Events;
 using NovaCore.Inventory.Application.Features.Reservations.Commands.CancelReservation;
-using NovaCore.Inventory.Infrastructure.Messaging.Configuration;
-using NovaCore.Inventory.Infrastructure.Tenancy;
 
 namespace NovaCore.Inventory.Infrastructure.Messaging.Consumers;
 

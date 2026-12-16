@@ -1,9 +1,5 @@
-using MediatR;
-
 using NovaCore.BuildingBlock.Contract.Products.Events;
 using NovaCore.Inventory.Application.Features.Catalog.Commands.RemoveStockItem;
-using NovaCore.Inventory.Infrastructure.Messaging.Configuration;
-using NovaCore.Inventory.Infrastructure.Tenancy;
 
 namespace NovaCore.Inventory.Infrastructure.Messaging.Consumers;
 

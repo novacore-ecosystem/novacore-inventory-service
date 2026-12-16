@@ -10,7 +10,6 @@ using NovaCore.BuildingBlock.Messaging.Mongo.Configuration;
 using NovaCore.BuildingBlock.Messaging.Outbox;
 using NovaCore.BuildingBlock.Messaging.Outbox.Configuration;
 using NovaCore.BuildingBlock.Persistence.Ef.AuditOutbox;
-using NovaCore.Inventory.Infrastructure.Messaging.Configuration;
 using NovaCore.Inventory.Infrastructure.Messaging.Consumers;
 
 namespace NovaCore.Inventory.Infrastructure.Messaging;

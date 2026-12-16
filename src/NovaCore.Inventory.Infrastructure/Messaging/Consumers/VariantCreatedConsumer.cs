@@ -1,10 +1,6 @@
-using MediatR;
-
 using NovaCore.BuildingBlock.Contract.Products.Events;
 using NovaCore.Inventory.Application.Features.Catalog.Commands.UpsertStockItem;
 using NovaCore.Inventory.Domain.Stock;
-using NovaCore.Inventory.Infrastructure.Messaging.Configuration;
-using NovaCore.Inventory.Infrastructure.Tenancy;
 
 namespace NovaCore.Inventory.Infrastructure.Messaging.Consumers;
 

@@ -1,12 +1,9 @@
 using System.Text.Json;
 
-using MediatR;
 
 using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Messaging.Abstractions;
 using NovaCore.Inventory.Application.Features.Events.Commands.ApplyTenantVersion;
-using NovaCore.Inventory.Infrastructure.Messaging.Configuration;
-using NovaCore.Inventory.Infrastructure.Tenancy;
 
 namespace NovaCore.Inventory.Infrastructure.Messaging.Consumers;
 
