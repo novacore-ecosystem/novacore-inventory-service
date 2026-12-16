@@ -10,11 +10,16 @@ public sealed class GetReservationHandler(
         GetReservationQuery request,
         CancellationToken ct = default)
     {
-        var reservation = await reservationStore.FindAsync(request.Reference, ct)
+        var reservation = await reservationStore.FindAsync(
+            request.Reference,
+            ct)
             ?? throw new NotFoundException(nameof(Reservation), request.Reference);
 
         var lines = reservation.Lines
-            .Select(x => new ReservationLineDto(x.VariantId, x.WarehouseId, x.Quantity))
+            .Select(x => new ReservationLineDto(
+                x.VariantId,
+                x.WarehouseId,
+                x.Quantity))
             .ToList();
 
         return new ReservationDto(

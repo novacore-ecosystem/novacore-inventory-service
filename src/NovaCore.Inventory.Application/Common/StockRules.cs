@@ -3,12 +3,12 @@ using NovaCore.Inventory.Application.Abstractions.Persistence;
 namespace NovaCore.Inventory.Application.Common;
 
 /// <summary>
-/// Checks shared by everything that changes quantities by hand.
+/// Checks shared by everything that changes quantities by hand
 /// </summary>
 internal static class StockRules
 {
     /// <summary>
-    /// Refuses variants whose stock is not counted.
+    /// Refuses variants whose stock is not counted
     /// </summary>
     /// <param name="stockStore">Store</param>
     /// <param name="variantIds">Variant ids</param>
@@ -30,7 +30,7 @@ internal static class StockRules
     }
 
     /// <summary>
-    /// Reads a warehouse that stock may move through.
+    /// Reads a warehouse that stock may move through
     /// </summary>
     /// <param name="warehouseStore">Store</param>
     /// <param name="warehouseId">Warehouse id</param>

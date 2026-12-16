@@ -18,7 +18,7 @@ public sealed class ConfirmDocumentHandler(
     }
 
     /// <summary>
-    /// Posts a draft.
+    /// Posts a draft
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

@@ -16,7 +16,7 @@ public sealed class RecordCountHandler(
     }
 
     /// <summary>
-    /// Writes down what was found.
+    /// Writes down what was found
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

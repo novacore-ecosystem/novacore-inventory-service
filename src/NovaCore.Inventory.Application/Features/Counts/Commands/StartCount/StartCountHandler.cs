@@ -21,7 +21,7 @@ public sealed class StartCountHandler(
     }
 
     /// <summary>
-    /// Opens a count of the listed variants, or of everything the warehouse holds.
+    /// Opens a count of the listed variants, or of everything the warehouse holds
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Id of the count</returns>
@@ -34,7 +34,9 @@ public sealed class StartCountHandler(
             request.WarehouseId,
             ct);
 
-        var levels = await stockStore.ListWarehouseLevelsAsync(request.WarehouseId, ct);
+        var levels = await stockStore.ListWarehouseLevelsAsync(
+            request.WarehouseId,
+            ct);
         var onHand = levels.ToDictionary(x => x.VariantId, x => x.OnHand);
 
         var expected = onHand;
@@ -47,7 +49,9 @@ public sealed class StartCountHandler(
                 stockStore,
                 variantIds,
                 ct);
-            expected = variantIds.ToDictionary(x => x, x => onHand.GetValueOrDefault(x));
+            expected = variantIds.ToDictionary(
+                x => x,
+                x => onHand.GetValueOrDefault(x));
         }
 
         var count = StockCount.Start(

@@ -18,7 +18,7 @@ public sealed class ReleaseReservationHandler(
     }
 
     /// <summary>
-    /// Gives back what is still set aside; releasing again changes nothing.
+    /// Gives back what is still set aside; releasing again changes nothing
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>
@@ -26,7 +26,9 @@ public sealed class ReleaseReservationHandler(
         ReleaseReservationCommand request,
         CancellationToken ct)
     {
-        var reservation = await reservationStore.FindAsync(request.Reference, ct)
+        var reservation = await reservationStore.FindAsync(
+            request.Reference,
+            ct)
             ?? throw new NotFoundException(nameof(Reservation), request.Reference);
         if (reservation.Status == ReservationStatus.Released) return true;
         if (reservation.Status != ReservationStatus.Active)

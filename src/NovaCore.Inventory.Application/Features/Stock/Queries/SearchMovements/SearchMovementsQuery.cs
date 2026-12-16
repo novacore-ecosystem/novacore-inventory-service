@@ -14,4 +14,5 @@ public sealed record MovementDto(
     string Note,
     DateTime OccurredAt);
 
-public sealed record SearchMovementsQuery(MovementFilter Filter) : IQuery<PaginatedResult<MovementDto>>;
+public sealed record SearchMovementsQuery(
+    MovementFilter Filter) : IQuery<PaginatedResult<MovementDto>>;

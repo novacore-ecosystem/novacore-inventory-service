@@ -9,7 +9,7 @@ public sealed record WarehouseDto(
     bool IsDefault)
 {
     /// <summary>
-    /// Shapes a warehouse for the caller.
+    /// Shapes a warehouse for the caller
     /// </summary>
     /// <param name="warehouse">Warehouse</param>
     /// <returns>The shape</returns>

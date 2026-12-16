@@ -10,7 +10,9 @@ public sealed class GetAvailabilityHandler(
         GetAvailabilityQuery request,
         CancellationToken ct = default)
     {
-        var availability = await availabilityReader.ReadAsync(request.VariantIds, ct);
+        var availability = await availabilityReader.ReadAsync(
+            request.VariantIds,
+            ct);
 
         return availability;
     }

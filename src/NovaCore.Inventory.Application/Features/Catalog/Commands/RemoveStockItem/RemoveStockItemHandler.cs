@@ -16,7 +16,7 @@ public sealed class RemoveStockItemHandler(
     }
 
     /// <summary>
-    /// Marks the variant gone, remembering it even when it was never seen.
+    /// Marks the variant gone, remembering it even when it was never seen
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

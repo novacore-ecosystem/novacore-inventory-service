@@ -18,7 +18,7 @@ public sealed class SetReorderPointHandler(
     }
 
     /// <summary>
-    /// Sets the threshold on the level, opening the level when needed.
+    /// Sets the threshold on the level, opening the level when needed
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

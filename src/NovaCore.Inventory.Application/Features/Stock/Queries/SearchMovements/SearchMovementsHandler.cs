@@ -22,7 +22,7 @@ public sealed class SearchMovementsHandler(
     }
 
     /// <summary>
-    /// Shapes a ledger entry for the caller.
+    /// Shapes a ledger entry for the caller
     /// </summary>
     /// <param name="movement">Entry</param>
     /// <returns>The shape</returns>

@@ -20,7 +20,7 @@ public sealed class CreateDocumentHandler(
     }
 
     /// <summary>
-    /// Drafts the document and posts it when asked to.
+    /// Drafts the document and posts it when asked to
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Id of the document</returns>

@@ -18,7 +18,7 @@ public sealed class UpsertStockItemHandler(
     }
 
     /// <summary>
-    /// Copies the variant and opens its level when its stock is counted.
+    /// Copies the variant and opens its level when its stock is counted
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>True when the news was taken</returns>

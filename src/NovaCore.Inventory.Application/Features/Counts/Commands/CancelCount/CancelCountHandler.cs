@@ -16,7 +16,7 @@ public sealed class CancelCountHandler(
     }
 
     /// <summary>
-    /// Drops an open count.
+    /// Drops an open count
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

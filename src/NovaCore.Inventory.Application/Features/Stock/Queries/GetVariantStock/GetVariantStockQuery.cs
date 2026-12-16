@@ -14,4 +14,5 @@ public sealed record VariantStockDto(
     int Available,
     IReadOnlyList<WarehouseStockDto> Warehouses);
 
-public sealed record GetVariantStockQuery(Guid VariantId) : IQuery<VariantStockDto>;
+public sealed record GetVariantStockQuery(
+    Guid VariantId) : IQuery<VariantStockDto>;

@@ -16,7 +16,7 @@ public sealed class CancelDocumentHandler(
     }
 
     /// <summary>
-    /// Drops a draft.
+    /// Drops a draft
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

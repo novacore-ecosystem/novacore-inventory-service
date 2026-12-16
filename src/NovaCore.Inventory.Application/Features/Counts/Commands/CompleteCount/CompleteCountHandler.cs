@@ -19,7 +19,7 @@ public sealed class CompleteCountHandler(
     }
 
     /// <summary>
-    /// Applies the differences found to the current quantities.
+    /// Applies the differences found to the current quantities
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

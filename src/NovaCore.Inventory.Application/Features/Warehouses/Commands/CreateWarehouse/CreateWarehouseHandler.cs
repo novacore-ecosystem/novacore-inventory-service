@@ -20,7 +20,7 @@ public sealed class CreateWarehouseHandler(
     }
 
     /// <summary>
-    /// Adds the warehouse after making sure the default one is in place.
+    /// Adds the warehouse after making sure the default one is in place
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Id of the warehouse</returns>
@@ -34,7 +34,9 @@ public sealed class CreateWarehouseHandler(
             request.Code,
             request.Name,
             request.Address);
-        var isCodeTaken = await warehouseStore.IsCodeTakenAsync(warehouse.Code, ct);
+        var isCodeTaken = await warehouseStore.IsCodeTakenAsync(
+            warehouse.Code,
+            ct);
         if (isCodeTaken)
             throw new ConflictException($"Warehouse code {warehouse.Code} is already in use.");
 

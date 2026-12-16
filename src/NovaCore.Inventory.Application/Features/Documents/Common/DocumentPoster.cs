@@ -4,7 +4,7 @@ using NovaCore.Inventory.Application.Common;
 namespace NovaCore.Inventory.Application.Features.Documents.Common;
 
 /// <summary>
-/// Moves the stock a confirmed document describes.
+/// Moves the stock a confirmed document describes
 /// </summary>
 /// <remarks>
 /// Expects to run inside a stock transaction, which saves.
@@ -15,7 +15,7 @@ public sealed class DocumentPoster(
     TimeProvider timeProvider)
 {
     /// <summary>
-    /// Confirms the document and changes the levels.
+    /// Confirms the document and changes the levels
     /// </summary>
     /// <param name="document">Document</param>
     public async Task PostAsync(
@@ -48,7 +48,7 @@ public sealed class DocumentPoster(
     }
 
     /// <summary>
-    /// Refuses warehouses out of use and variants that are not counted.
+    /// Refuses warehouses out of use and variants that are not counted
     /// </summary>
     /// <param name="document">Document</param>
     public async Task EnsureAllowedAsync(
@@ -75,7 +75,7 @@ public sealed class DocumentPoster(
     }
 
     /// <summary>
-    /// Changes the levels for one line.
+    /// Changes the levels for one line
     /// </summary>
     /// <param name="document">Document</param>
     /// <param name="line">Line</param>
@@ -103,7 +103,9 @@ public sealed class DocumentPoster(
                     context));
                 break;
             case DocumentType.Transfer:
-                var target = book.Get(document.TargetWarehouseId!.Value, line.VariantId);
+                var target = book.Get(
+                    document.TargetWarehouseId!.Value,
+                    line.VariantId);
                 stockStore.Add(level.Remove(
                     MovementType.TransferOut,
                     line.Quantity,
