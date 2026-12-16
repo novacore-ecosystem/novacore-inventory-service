@@ -1,4 +1,3 @@
-using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Stock.Commands.SetReorderPoint;
 
 namespace NovaCore.Inventory.API.Endpoints.Stock.Admin;

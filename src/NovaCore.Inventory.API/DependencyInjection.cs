@@ -17,7 +17,6 @@ using NovaCore.BuildingBlock.Web.HealthChecks;
 using NovaCore.BuildingBlock.Web.Swagger;
 using NovaCore.BuildingBlock.Web.Swagger.Configuration;
 using NovaCore.Inventory.API.Security;
-using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Infrastructure;
 
 namespace NovaCore.Inventory.API;

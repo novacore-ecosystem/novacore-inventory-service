@@ -1,5 +1,4 @@
 using NovaCore.Inventory.Application.Abstractions.Persistence;
-using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Documents.Common;
 using NovaCore.Inventory.Application.Features.Documents.Queries.SearchDocuments;
 using NovaCore.Inventory.Domain.Documents;

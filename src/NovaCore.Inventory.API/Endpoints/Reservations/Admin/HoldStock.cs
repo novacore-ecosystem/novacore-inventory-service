@@ -1,4 +1,3 @@
-using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Common;
 using NovaCore.Inventory.Application.Features.Reservations.Commands.HoldStock;
 using NovaCore.Inventory.Domain.Reservations;

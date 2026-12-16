@@ -1,4 +1,3 @@
-using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Documents.Commands.CancelDocument;
 
 namespace NovaCore.Inventory.API.Endpoints.Documents.Admin;
