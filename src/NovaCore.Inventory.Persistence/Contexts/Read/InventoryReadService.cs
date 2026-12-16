@@ -1,6 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-using NovaCore.Inventory.Persistence.Engine;
-
 namespace NovaCore.Inventory.Persistence.Contexts.Read;
 
 public sealed class InventoryReadService(
