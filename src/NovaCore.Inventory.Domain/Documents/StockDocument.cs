@@ -143,7 +143,9 @@ public sealed class StockDocument : AggregateRoot<Guid>, IAuditable
             throw ExceptionFactory.RequiredField("A document needs at least one line.");
         if (lines.DistinctBy(x => x.VariantId).Count() != lines.Count)
             throw ExceptionFactory.Duplicate("A variant is listed twice.");
-        if (lines.Any(x => x.Quantity == 0 || (type != DocumentType.Adjustment && x.Quantity < 0)))
+        var hasInvalidQuantity = lines.Any(x => x.Quantity == 0
+            || (type != DocumentType.Adjustment && x.Quantity < 0));
+        if (hasInvalidQuantity)
             throw ExceptionFactory.InvalidRange("Quantities must be at least one; only adjustments may be negative.");
     }
 
