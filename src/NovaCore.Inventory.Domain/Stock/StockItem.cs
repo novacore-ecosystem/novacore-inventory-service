@@ -1,36 +1,36 @@
 namespace NovaCore.Inventory.Domain.Stock;
 
 /// <summary>
-/// What this service knows about a sellable variant; its id is the variant id.
+/// What this service knows about a sellable variant; its id is the variant id
 /// </summary>
 public sealed class StockItem : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest SKU.</summary>
+    /// <summary>Longest SKU</summary>
     public const int MaxSkuLength = 100;
-    /// <summary>Longest product or variant name.</summary>
+    /// <summary>Longest product or variant name</summary>
     public const int MaxNameLength = 300;
 
-    /// <summary>Product it belongs to.</summary>
+    /// <summary>Product it belongs to</summary>
     public Guid ProductId { get; private set; }
-    /// <summary>Stock keeping unit.</summary>
+    /// <summary>Stock keeping unit</summary>
     public string Sku { get; private set; } = string.Empty;
-    /// <summary>Name of the product.</summary>
+    /// <summary>Name of the product</summary>
     public string ProductName { get; private set; } = string.Empty;
-    /// <summary>Name of the variant.</summary>
+    /// <summary>Name of the variant</summary>
     public string VariantName { get; private set; } = string.Empty;
-    /// <summary>Whether quantities are counted.</summary>
+    /// <summary>Whether quantities are counted</summary>
     public bool TracksStock { get; private set; }
-    /// <summary>Whether it is on sale.</summary>
+    /// <summary>Whether it is on sale</summary>
     public bool IsActive { get; private set; }
-    /// <summary>Whether the variant no longer exists.</summary>
+    /// <summary>Whether the variant no longer exists</summary>
     public bool IsRemoved { get; private set; }
-    /// <summary>Time of the newest change applied.</summary>
+    /// <summary>Time of the newest change applied</summary>
     public DateTime SourceChangedAt { get; private set; }
-    /// <summary>Contents when it is a bundle.</summary>
+    /// <summary>Contents when it is a bundle</summary>
     public ICollection<StockItemComponent> Components { get; private set; } = [];
-    /// <summary>Whether it is made of other variants.</summary>
+    /// <summary>Whether it is made of other variants</summary>
     public bool IsBundle => Components.Count > 0;
-    /// <summary>Whether it has a quantity of its own.</summary>
+    /// <summary>Whether it has a quantity of its own</summary>
     public bool CountsStock => TracksStock && !IsRemoved && !IsBundle;
 
     private StockItem()
@@ -39,17 +39,20 @@ public sealed class StockItem : AggregateRoot<Guid>, IAuditable
 
     #region Catalog
 
-    // Copies what the product side says, ignoring news older than what is known.
+    // Copies what the product side says, ignoring news older than what is known
 
     /// <summary>
-    /// Creates an empty item for a variant.
+    /// Creates an empty item for a variant
     /// </summary>
     /// <param name="variantId">Variant id</param>
     /// <returns>The item</returns>
-    public static StockItem Create(Guid variantId) => new() { Id = variantId };
+    public static StockItem Create(Guid variantId) => new()
+    {
+        Id = variantId,
+    };
 
     /// <summary>
-    /// Takes over the state of the variant.
+    /// Takes over the state of the variant
     /// </summary>
     /// <param name="snapshot">Snapshot</param>
     /// <returns>False when the news is out of date</returns>
@@ -81,7 +84,7 @@ public sealed class StockItem : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Forgets the variant while keeping its history.
+    /// Forgets the variant while keeping its history
     /// </summary>
     /// <param name="productId">Product id</param>
     /// <param name="removedAt">When it was removed</param>
@@ -99,7 +102,7 @@ public sealed class StockItem : AggregateRoot<Guid>, IAuditable
     #endregion
 
     /// <summary>
-    /// Whether the contents are already as given.
+    /// Whether the contents are already as given
     /// </summary>
     /// <param name="components">Components</param>
     /// <returns>True when nothing changes</returns>
@@ -108,7 +111,7 @@ public sealed class StockItem : AggregateRoot<Guid>, IAuditable
             && components.All(data => Components.Any(x => x.ComponentVariantId == data.VariantId && x.Quantity == data.Quantity));
 
     /// <summary>
-    /// Replaces the contents.
+    /// Replaces the contents
     /// </summary>
     /// <param name="components">Components</param>
     private void ReplaceComponents(IReadOnlyList<ComponentData> components)

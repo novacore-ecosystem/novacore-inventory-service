@@ -2,24 +2,24 @@ namespace NovaCore.Inventory.Domain.Stock;
 
 public enum MovementType
 {
-    /// <summary>Goods came in.</summary>
+    /// <summary>Goods came in</summary>
     Receipt = 1,
-    /// <summary>Goods went out by hand.</summary>
+    /// <summary>Goods went out by hand</summary>
     Issue,
-    /// <summary>Sent to another warehouse.</summary>
+    /// <summary>Sent to another warehouse</summary>
     TransferOut,
-    /// <summary>Came from another warehouse.</summary>
+    /// <summary>Came from another warehouse</summary>
     TransferIn,
-    /// <summary>Correction.</summary>
+    /// <summary>Correction</summary>
     Adjustment,
-    /// <summary>Correction found by counting.</summary>
+    /// <summary>Correction found by counting</summary>
     Count,
-    /// <summary>Set aside for a buyer.</summary>
+    /// <summary>Set aside for a buyer</summary>
     Reservation,
-    /// <summary>No longer set aside.</summary>
+    /// <summary>No longer set aside</summary>
     Release,
-    /// <summary>Sold.</summary>
+    /// <summary>Sold</summary>
     Sale,
-    /// <summary>A sale undone.</summary>
+    /// <summary>A sale undone</summary>
     Return,
 }

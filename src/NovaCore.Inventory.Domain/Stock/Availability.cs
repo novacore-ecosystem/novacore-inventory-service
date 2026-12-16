@@ -5,7 +5,7 @@ public sealed record Availability(
     int Quantity)
 {
     /// <summary>
-    /// How many of a variant can be sold; a bundle is limited by its scarcest counted part.
+    /// How many of a variant can be sold; a bundle is limited by its scarcest counted part
     /// </summary>
     /// <param name="item">Item, or null when the variant is unknown</param>
     /// <param name="parts">Items of the bundle contents by variant id</param>
@@ -23,7 +23,9 @@ public sealed record Availability(
                 : new(false, 0);
 
         var limits = item.Components
-            .Where(x => parts.TryGetValue(x.ComponentVariantId, out var part) && part.CountsStock)
+            .Where(x => parts.TryGetValue(
+                x.ComponentVariantId,
+                out var part) && part.CountsStock)
             .Select(x => available.GetValueOrDefault(x.ComponentVariantId) / x.Quantity)
             .ToList();
 

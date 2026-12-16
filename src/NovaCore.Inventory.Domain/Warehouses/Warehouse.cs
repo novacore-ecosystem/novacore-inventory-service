@@ -1,26 +1,26 @@
 namespace NovaCore.Inventory.Domain.Warehouses;
 
 /// <summary>
-/// A place stock is kept.
+/// A place stock is kept
 /// </summary>
 public sealed class Warehouse : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest code.</summary>
+    /// <summary>Longest code</summary>
     public const int MaxCodeLength = 50;
-    /// <summary>Longest name.</summary>
+    /// <summary>Longest name</summary>
     public const int MaxNameLength = 200;
-    /// <summary>Longest address.</summary>
+    /// <summary>Longest address</summary>
     public const int MaxAddressLength = 500;
 
-    /// <summary>Unique code.</summary>
+    /// <summary>Unique code</summary>
     public string Code { get; private set; } = string.Empty;
-    /// <summary>Display name.</summary>
+    /// <summary>Display name</summary>
     public string Name { get; private set; } = string.Empty;
-    /// <summary>Where it is.</summary>
+    /// <summary>Where it is</summary>
     public string Address { get; private set; } = string.Empty;
-    /// <summary>Whether stock can move in and out.</summary>
+    /// <summary>Whether stock can move in and out</summary>
     public bool IsActive { get; private set; } = true;
-    /// <summary>Whether it is used when none is named.</summary>
+    /// <summary>Whether it is used when none is named</summary>
     public bool IsDefault { get; private set; }
 
     private Warehouse()
@@ -29,10 +29,10 @@ public sealed class Warehouse : AggregateRoot<Guid>, IAuditable
 
     #region Definition
 
-    // Identity, place and whether it is in use.
+    // Identity, place and whether it is in use
 
     /// <summary>
-    /// Creates a warehouse.
+    /// Creates a warehouse
     /// </summary>
     /// <param name="code">Code</param>
     /// <param name="name">Name</param>
@@ -58,7 +58,7 @@ public sealed class Warehouse : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Changes what is shown.
+    /// Changes what is shown
     /// </summary>
     /// <param name="name">Name</param>
     /// <param name="address">Address</param>
@@ -77,7 +77,7 @@ public sealed class Warehouse : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Takes the warehouse into or out of use.
+    /// Takes the warehouse into or out of use
     /// </summary>
     /// <param name="isActive">Is active</param>
     public void SetActive(bool isActive)
@@ -89,7 +89,7 @@ public sealed class Warehouse : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Makes this the default warehouse or stops it being one.
+    /// Makes this the default warehouse or stops it being one
     /// </summary>
     /// <param name="isDefault">Is default</param>
     public void MarkDefault(bool isDefault)

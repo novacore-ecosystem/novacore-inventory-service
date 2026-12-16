@@ -3,7 +3,7 @@ namespace NovaCore.Inventory.Domain.Common;
 internal static class Guard
 {
     /// <summary>
-    /// Trims a text that must have a value and fit a length.
+    /// Trims a text that must have a value and fit a length
     /// </summary>
     /// <param name="value">Text</param>
     /// <param name="maxLength">Longest allowed length</param>
@@ -24,7 +24,7 @@ internal static class Guard
     }
 
     /// <summary>
-    /// Trims an optional text that must fit a length.
+    /// Trims an optional text that must fit a length
     /// </summary>
     /// <param name="value">Text</param>
     /// <param name="maxLength">Longest allowed length</param>

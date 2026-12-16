@@ -5,7 +5,7 @@ internal static class DocumentNumber
     private const int _tailLength = 8;
 
     /// <summary>
-    /// Makes a readable number out of the kind, the day and the id.
+    /// Makes a readable number out of the kind, the day and the id
     /// </summary>
     /// <param name="prefix">Kind</param>
     /// <param name="id">Id</param>

@@ -2,13 +2,13 @@ namespace NovaCore.Inventory.Domain.Documents;
 
 public sealed class StockDocumentLine : BaseEntity<Guid>
 {
-    /// <summary>Document it belongs to.</summary>
+    /// <summary>Document it belongs to</summary>
     public Guid DocumentId { get; private set; }
-    /// <summary>Variant concerned.</summary>
+    /// <summary>Variant concerned</summary>
     public Guid VariantId { get; private set; }
-    /// <summary>Quantity; signed only on adjustments.</summary>
+    /// <summary>Quantity; signed only on adjustments</summary>
     public int Quantity { get; private set; }
-    /// <summary>Cost of one unit.</summary>
+    /// <summary>Cost of one unit</summary>
     public decimal? UnitCost { get; private set; }
 
     private StockDocumentLine()
@@ -16,7 +16,7 @@ public sealed class StockDocumentLine : BaseEntity<Guid>
     }
 
     /// <summary>
-    /// Creates a line.
+    /// Creates a line
     /// </summary>
     /// <param name="documentId">Document id</param>
     /// <param name="data">Data</param>

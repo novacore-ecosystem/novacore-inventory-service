@@ -1,30 +1,30 @@
 namespace NovaCore.Inventory.Domain.Documents;
 
 /// <summary>
-/// Paper trail of a manual stock change; stock moves when it is confirmed.
+/// Paper trail of a manual stock change; stock moves when it is confirmed
 /// </summary>
 public sealed class StockDocument : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest number.</summary>
+    /// <summary>Longest number</summary>
     public const int MaxNumberLength = 50;
-    /// <summary>Longest note.</summary>
+    /// <summary>Longest note</summary>
     public const int MaxNoteLength = 500;
 
-    /// <summary>Unique number.</summary>
+    /// <summary>Unique number</summary>
     public string Number { get; private set; } = string.Empty;
-    /// <summary>What it does.</summary>
+    /// <summary>What it does</summary>
     public DocumentType Type { get; private set; }
-    /// <summary>Where it is in its life.</summary>
+    /// <summary>Where it is in its life</summary>
     public DocumentStatus Status { get; private set; }
-    /// <summary>Warehouse concerned, the source of a transfer.</summary>
+    /// <summary>Warehouse concerned, the source of a transfer</summary>
     public Guid WarehouseId { get; private set; }
-    /// <summary>Destination of a transfer.</summary>
+    /// <summary>Destination of a transfer</summary>
     public Guid? TargetWarehouseId { get; private set; }
-    /// <summary>Free text.</summary>
+    /// <summary>Free text</summary>
     public string Note { get; private set; } = string.Empty;
-    /// <summary>When it was applied.</summary>
+    /// <summary>When it was applied</summary>
     public DateTime? ConfirmedAt { get; private set; }
-    /// <summary>What it moves.</summary>
+    /// <summary>What it moves</summary>
     public ICollection<StockDocumentLine> Lines { get; private set; } = [];
 
     private StockDocument()
@@ -33,10 +33,10 @@ public sealed class StockDocument : AggregateRoot<Guid>, IAuditable
 
     #region Lifecycle
 
-    // Drafted, then confirmed or cancelled once.
+    // Drafted, then confirmed or cancelled once
 
     /// <summary>
-    /// Creates a draft.
+    /// Creates a draft
     /// </summary>
     /// <param name="type">Type</param>
     /// <param name="warehouseId">Warehouse</param>
@@ -77,7 +77,7 @@ public sealed class StockDocument : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Marks the document as applied.
+    /// Marks the document as applied
     /// </summary>
     /// <param name="at">When</param>
     public void Confirm(DateTime at)
@@ -88,7 +88,7 @@ public sealed class StockDocument : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Gives the draft up.
+    /// Gives the draft up
     /// </summary>
     public void Cancel()
     {
@@ -99,7 +99,7 @@ public sealed class StockDocument : AggregateRoot<Guid>, IAuditable
     #endregion
 
     /// <summary>
-    /// Stops a second decision on a document.
+    /// Stops a second decision on a document
     /// </summary>
     private void EnsureDraft()
     {
@@ -108,7 +108,7 @@ public sealed class StockDocument : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Stops a destination that does not suit the type.
+    /// Stops a destination that does not suit the type
     /// </summary>
     /// <param name="type">Type</param>
     /// <param name="warehouseId">Warehouse</param>
@@ -131,7 +131,7 @@ public sealed class StockDocument : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Stops empty, repeated and wrongly signed lines.
+    /// Stops empty, repeated and wrongly signed lines
     /// </summary>
     /// <param name="type">Type</param>
     /// <param name="lines">Lines</param>
@@ -148,7 +148,7 @@ public sealed class StockDocument : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Start of the number of a document.
+    /// Start of the number of a document
     /// </summary>
     /// <param name="type">Type</param>
     /// <returns>The prefix</returns>

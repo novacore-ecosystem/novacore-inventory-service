@@ -2,11 +2,11 @@ namespace NovaCore.Inventory.Domain.Stock;
 
 public sealed class StockItemComponent : BaseEntity<Guid>
 {
-    /// <summary>Bundle it belongs to.</summary>
+    /// <summary>Bundle it belongs to</summary>
     public Guid ItemId { get; private set; }
-    /// <summary>Variant inside the bundle.</summary>
+    /// <summary>Variant inside the bundle</summary>
     public Guid ComponentVariantId { get; private set; }
-    /// <summary>How many of it one bundle holds.</summary>
+    /// <summary>How many of it one bundle holds</summary>
     public int Quantity { get; private set; }
 
     private StockItemComponent()
@@ -14,7 +14,7 @@ public sealed class StockItemComponent : BaseEntity<Guid>
     }
 
     /// <summary>
-    /// Creates a line of a bundle.
+    /// Creates a line of a bundle
     /// </summary>
     /// <param name="itemId">Bundle id</param>
     /// <param name="data">Data</param>
