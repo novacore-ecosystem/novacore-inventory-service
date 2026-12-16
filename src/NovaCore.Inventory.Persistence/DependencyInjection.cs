@@ -18,7 +18,7 @@ namespace NovaCore.Inventory.Persistence;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Registers database access; the multi-tenancy services must be registered first.
+    /// Registers database access; the multi-tenancy services must be registered first
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -37,17 +37,18 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Traces database calls.
+    /// Traces database calls
     /// </summary>
     /// <param name="builder">Tracer builder</param>
     /// <returns>The same builder</returns>
-    public static TracerProviderBuilder AddPersistenceTracing(this TracerProviderBuilder builder)
+    public static TracerProviderBuilder AddPersistenceTracing(
+        this TracerProviderBuilder builder)
     {
         return builder.AddNpgsql();
     }
 
     /// <summary>
-    /// Registers the context that follows the current tenant.
+    /// Registers the context that follows the current tenant
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -58,7 +59,10 @@ public static class DependencyInjection
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection is not configured.");
-        var options = new TenantDbOptions { HostConnectionString = connectionString };
+        var options = new TenantDbOptions
+        {
+            HostConnectionString = connectionString,
+        };
 
         services.AddTenantDbContext<InventoryDbContext>(options);
 
@@ -68,24 +72,28 @@ public static class DependencyInjection
     /// <summary>
 
     /// <summary>
-    /// Registers read and write services.
+    /// Registers read and write services
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddPersistenceServices(this IServiceCollection services)
+    private static IServiceCollection AddPersistenceServices(
+        this IServiceCollection services)
     {
         services.TryAddSingleton(TimeProvider.System);
-        services.AddScopedByInterface(typeof(IPersistenceService), typeof(InventoryDbContext));
+        services.AddScopedByInterface(
+            typeof(IPersistenceService),
+            typeof(InventoryDbContext));
 
         return services;
     }
 
     /// <summary>
-    /// Registers the unit of work.
+    /// Registers the unit of work
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddUnitOfWork(this IServiceCollection services)
+    private static IServiceCollection AddUnitOfWork(
+        this IServiceCollection services)
     {
         services.AddScoped<IUnitOfWork, InventoryUnitOfWork>();
 
@@ -93,24 +101,33 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Declares how audit entries group their entities.
+    /// Declares how audit entries group their entities
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddAuditHierarchy(this IServiceCollection services)
+    private static IServiceCollection AddAuditHierarchy(
+        this IServiceCollection services)
     {
         services.ConfigureAuditHierarchy(builder =>
         {
             builder.Entity<Warehouse>().IsRoot(x => x.Id);
             builder.Entity<StockItem>().IsRoot(x => x.Id);
-            builder.Entity<StockItemComponent>().BelongsTo<StockItem>(x => x.ItemId);
+            builder
+                .Entity<StockItemComponent>()
+                .BelongsTo<StockItem>(x => x.ItemId);
             builder.Entity<StockLevel>().IsRoot(x => x.Id);
             builder.Entity<Reservation>().IsRoot(x => x.Id);
-            builder.Entity<ReservationLine>().BelongsTo<Reservation>(x => x.ReservationId);
+            builder
+                .Entity<ReservationLine>()
+                .BelongsTo<Reservation>(x => x.ReservationId);
             builder.Entity<StockDocument>().IsRoot(x => x.Id);
-            builder.Entity<StockDocumentLine>().BelongsTo<StockDocument>(x => x.DocumentId);
+            builder
+                .Entity<StockDocumentLine>()
+                .BelongsTo<StockDocument>(x => x.DocumentId);
             builder.Entity<StockCount>().IsRoot(x => x.Id);
-            builder.Entity<StockCountLine>().BelongsTo<StockCount>(x => x.CountId);
+            builder
+                .Entity<StockCountLine>()
+                .BelongsTo<StockCount>(x => x.CountId);
         });
 
         return services;

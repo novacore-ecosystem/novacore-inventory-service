@@ -8,10 +8,12 @@ public sealed class StockDocumentLineConfig : IEntityTypeConfiguration<StockDocu
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.UnitCost)
+        builder
+            .Property(x => x.UnitCost)
             .HasPrecision(18, 2);
     }
 }

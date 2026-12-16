@@ -3,7 +3,8 @@ using NovaCore.Inventory.Persistence.Engine;
 
 namespace NovaCore.Inventory.Persistence.Contexts.Stores;
 
-public sealed class StockDocumentStore(InventoryDbContext context) : IStockDocumentStore, IPersistenceService
+public sealed class StockDocumentStore(
+    InventoryDbContext context) : IStockDocumentStore, IPersistenceService
 {
     public async Task<StockDocument?> FindAsync(
         Guid id,

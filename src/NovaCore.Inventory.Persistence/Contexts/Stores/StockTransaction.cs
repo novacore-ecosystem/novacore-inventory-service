@@ -30,14 +30,15 @@ public sealed class StockTransaction(
                 context.ChangeTracker.Clear();
 
                 // A random wait keeps the losers from colliding again all at once
-                var delay = Random.Shared.Next(_backoffStepMilliseconds * attempt);
+                var delay = Random.Shared.Next(
+                    _backoffStepMilliseconds * attempt);
                 await Task.Delay(delay, ct);
             }
         }
     }
 
     /// <summary>
-    /// Whether another change got in first.
+    /// Whether another change got in first
     /// </summary>
     /// <param name="exception">Failure of the save</param>
     /// <returns>True for a stale row or a row added twice</returns>

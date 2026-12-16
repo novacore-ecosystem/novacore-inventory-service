@@ -8,19 +8,23 @@ public sealed class StockMovementConfig : IEntityTypeConfiguration<StockMovement
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Type)
+        builder
+            .Property(x => x.Type)
             .HasConversion<string>()
             .HasMaxLength(30)
             .IsRequired();
 
-        builder.Property(x => x.Reference)
+        builder
+            .Property(x => x.Reference)
             .HasMaxLength(StockMovement.MaxReferenceLength)
             .IsRequired();
 
-        builder.Property(x => x.Note)
+        builder
+            .Property(x => x.Note)
             .HasMaxLength(StockMovement.MaxNoteLength)
             .IsRequired();
 

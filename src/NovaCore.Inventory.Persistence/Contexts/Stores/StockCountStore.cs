@@ -3,7 +3,8 @@ using NovaCore.Inventory.Persistence.Engine;
 
 namespace NovaCore.Inventory.Persistence.Contexts.Stores;
 
-public sealed class StockCountStore(InventoryDbContext context) : IStockCountStore, IPersistenceService
+public sealed class StockCountStore(
+    InventoryDbContext context) : IStockCountStore, IPersistenceService
 {
     public async Task<StockCount?> FindAsync(
         Guid id,

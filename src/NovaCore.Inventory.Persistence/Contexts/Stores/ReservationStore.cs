@@ -3,7 +3,8 @@ using NovaCore.Inventory.Persistence.Engine;
 
 namespace NovaCore.Inventory.Persistence.Contexts.Stores;
 
-public sealed class ReservationStore(InventoryDbContext context) : IReservationStore, IPersistenceService
+public sealed class ReservationStore(
+    InventoryDbContext context) : IReservationStore, IPersistenceService
 {
     public async Task<Reservation?> FindAsync(
         string reference,

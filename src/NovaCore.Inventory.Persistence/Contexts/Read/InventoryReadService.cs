@@ -3,7 +3,8 @@ using NovaCore.Inventory.Persistence.Engine;
 
 namespace NovaCore.Inventory.Persistence.Contexts.Read;
 
-public sealed class InventoryReadService(InventoryDbContext context) : IInventoryReadService, IPersistenceService
+public sealed class InventoryReadService(
+    InventoryDbContext context) : IInventoryReadService, IPersistenceService
 {
     public async Task<PaginatedResult<StockRow>> SearchStockAsync(
         StockFilter filter,
