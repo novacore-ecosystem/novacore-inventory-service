@@ -8,7 +8,7 @@ using NovaCore.Inventory.Infrastructure.Tenancy;
 namespace NovaCore.Inventory.Infrastructure.Messaging.Consumers;
 
 /// <summary>
-/// Turns one kind of event into one command, run as the tenant it came from.
+/// Turns one kind of event into one command, run as the tenant it came from
 /// </summary>
 public abstract class SentCommandConsumer<TEvent>(
     ITenantRunner tenantRunner,
@@ -30,19 +30,21 @@ public abstract class SentCommandConsumer<TEvent>(
 
         await tenantRunner.RunAsync(
             ToTenantId(received, headers),
-            (services, token) => services.GetRequiredService<ISender>().Send(command, token),
+            (services, token) => services
+                .GetRequiredService<ISender>()
+                .Send(command, token),
             ct);
     }
 
     /// <summary>
-    /// Says what this service does about the event.
+    /// Says what this service does about the event
     /// </summary>
     /// <param name="received">Event</param>
     /// <returns>Command to send</returns>
     protected abstract IBaseRequest ToCommand(TEvent received);
 
     /// <summary>
-    /// Reads whose data the event is about.
+    /// Reads whose data the event is about
     /// </summary>
     /// <param name="received">Event</param>
     /// <param name="headers">Message headers</param>
@@ -50,7 +52,9 @@ public abstract class SentCommandConsumer<TEvent>(
     protected virtual Guid? ToTenantId(
         TEvent received,
         IReadOnlyDictionary<string, string> headers)
-        => Guid.TryParse(headers.GetValueOrDefault(_tenantHeader), out var tenantId)
+        => Guid.TryParse(
+            headers.GetValueOrDefault(_tenantHeader),
+            out var tenantId)
             ? tenantId
             : null;
 }

@@ -9,14 +9,17 @@ using NovaCore.Inventory.Infrastructure.Tenancy;
 namespace NovaCore.Inventory.Infrastructure.Messaging.Consumers;
 
 /// <summary>
-/// Learns about a new variant.
+/// Learns about a new variant
 /// </summary>
 public sealed class VariantCreatedConsumer(
     ITenantRunner tenantRunner,
     IOptions<MessagingSourceSettings> sources)
-    : SentCommandConsumer<VariantCreatedIntegrationEvent>(tenantRunner, sources.Value.Product)
+    : SentCommandConsumer<VariantCreatedIntegrationEvent>(
+        tenantRunner,
+        sources.Value.Product)
 {
-    protected override IBaseRequest ToCommand(VariantCreatedIntegrationEvent received)
+    protected override IBaseRequest ToCommand(
+        VariantCreatedIntegrationEvent received)
     {
         var components = received.Components
             .Select(x => new ComponentData(x.VariantId, x.Quantity))
