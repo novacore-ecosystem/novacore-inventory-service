@@ -10,20 +10,25 @@ public sealed class ReleaseReservationEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/reservations/{reference}/release", async (
-            [FromRoute] string reference,
-            [FromBody] ReleaseReservationRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new ReleaseReservationCommand(reference, request.Reason);
-            await sender.Send(command, ct);
-            return ApiResponse<bool>.Ok(true);
-        })
-        .WithTags("Reservations (Admin)")
-        .RequirePermissions(InventoryPermissions.Reservation.Manage)
-        .WithSummary("Inventory_ReleaseReservation")
-        .WithDisplayName("Release Reservation API")
-        .Produces<ApiResponse<bool>>();
+        app
+            .MapPost(
+                "/admin/reservations/{reference}/release",
+                async (
+                    [FromRoute] string reference,
+                    [FromBody] ReleaseReservationRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new ReleaseReservationCommand(
+                        reference,
+                        request.Reason);
+                    await sender.Send(command, ct);
+                    return ApiResponse<bool>.Ok(true);
+                })
+            .WithTags("Reservations (Admin)")
+            .RequirePermissions(InventoryPermissions.Reservation.Manage)
+            .WithSummary("Inventory_ReleaseReservation")
+            .WithDisplayName("Release Reservation API")
+            .Produces<ApiResponse<bool>>();
     }
 }

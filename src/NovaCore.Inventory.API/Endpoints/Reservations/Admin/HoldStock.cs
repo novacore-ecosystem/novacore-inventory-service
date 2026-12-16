@@ -14,19 +14,24 @@ public sealed class HoldStockEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/reservations", async (
-            [FromBody] HoldStockRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new HoldStockCommand(request.Reference, request.Items ?? []);
-            var result = await sender.Send(command, ct);
-            return ApiResponse<HoldResult>.Ok(result);
-        })
-        .WithTags("Reservations (Admin)")
-        .RequirePermissions(InventoryPermissions.Reservation.Manage)
-        .WithSummary("Inventory_HoldStock")
-        .WithDisplayName("Hold Stock API")
-        .Produces<ApiResponse<HoldResult>>();
+        app
+            .MapPost(
+                "/admin/reservations",
+                async (
+                    [FromBody] HoldStockRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new HoldStockCommand(
+                        request.Reference,
+                        request.Items ?? []);
+                    var result = await sender.Send(command, ct);
+                    return ApiResponse<HoldResult>.Ok(result);
+                })
+            .WithTags("Reservations (Admin)")
+            .RequirePermissions(InventoryPermissions.Reservation.Manage)
+            .WithSummary("Inventory_HoldStock")
+            .WithDisplayName("Hold Stock API")
+            .Produces<ApiResponse<HoldResult>>();
     }
 }

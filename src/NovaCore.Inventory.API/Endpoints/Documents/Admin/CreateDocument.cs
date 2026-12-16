@@ -16,25 +16,28 @@ public sealed class CreateDocumentEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/admin/documents", async (
-            [FromBody] CreateDocumentRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new CreateDocumentCommand(
-                request.Type,
-                request.WarehouseId,
-                request.TargetWarehouseId,
-                request.Note,
-                request.Lines ?? [],
-                request.Confirm);
-            var id = await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Documents (Admin)")
-        .RequirePermissions(InventoryPermissions.Stock.Manage)
-        .WithSummary("Inventory_CreateDocument")
-        .WithDisplayName("Create Document API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPost(
+                "/admin/documents",
+                async (
+                    [FromBody] CreateDocumentRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new CreateDocumentCommand(
+                        request.Type,
+                        request.WarehouseId,
+                        request.TargetWarehouseId,
+                        request.Note,
+                        request.Lines ?? [],
+                        request.Confirm);
+                    var id = await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("Documents (Admin)")
+            .RequirePermissions(InventoryPermissions.Stock.Manage)
+            .WithSummary("Inventory_CreateDocument")
+            .WithDisplayName("Create Document API")
+            .Produces<ApiResponse<Guid>>();
     }
 }

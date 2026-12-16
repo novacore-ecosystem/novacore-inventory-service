@@ -14,25 +14,28 @@ public sealed class UpdateWarehouseEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/warehouses/{id:guid}", async (
-            [FromRoute] Guid id,
-            [FromBody] UpdateWarehouseRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var command = new UpdateWarehouseCommand(
-                id,
-                request.Name,
-                request.Address,
-                request.IsActive,
-                request.IsDefault);
-            await sender.Send(command, ct);
-            return ApiResponse<bool>.Ok(true);
-        })
-        .WithTags("Warehouses (Admin)")
-        .RequirePermissions(InventoryPermissions.Warehouse.Manage)
-        .WithSummary("Inventory_UpdateWarehouse")
-        .WithDisplayName("Update Warehouse API")
-        .Produces<ApiResponse<bool>>();
+        app
+            .MapPut(
+                "/admin/warehouses/{id:guid}",
+                async (
+                    [FromRoute] Guid id,
+                    [FromBody] UpdateWarehouseRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var command = new UpdateWarehouseCommand(
+                        id,
+                        request.Name,
+                        request.Address,
+                        request.IsActive,
+                        request.IsDefault);
+                    await sender.Send(command, ct);
+                    return ApiResponse<bool>.Ok(true);
+                })
+            .WithTags("Warehouses (Admin)")
+            .RequirePermissions(InventoryPermissions.Warehouse.Manage)
+            .WithSummary("Inventory_UpdateWarehouse")
+            .WithDisplayName("Update Warehouse API")
+            .Produces<ApiResponse<bool>>();
     }
 }

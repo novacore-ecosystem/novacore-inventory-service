@@ -9,18 +9,21 @@ public sealed class ListWarehousesEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/admin/warehouses", async (
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var query = new GetWarehousesQuery();
-            var result = await sender.Send(query, ct);
-            return ApiResponse<IReadOnlyList<WarehouseDto>>.Ok(result);
-        })
-        .WithTags("Warehouses (Admin)")
-        .RequirePermissions(InventoryPermissions.Warehouse.View)
-        .WithSummary("Inventory_ListWarehouses")
-        .WithDisplayName("List Warehouses API")
-        .Produces<ApiResponse<IReadOnlyList<WarehouseDto>>>();
+        app
+            .MapGet(
+                "/admin/warehouses",
+                async (
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var query = new GetWarehousesQuery();
+                    var result = await sender.Send(query, ct);
+                    return ApiResponse<IReadOnlyList<WarehouseDto>>.Ok(result);
+                })
+            .WithTags("Warehouses (Admin)")
+            .RequirePermissions(InventoryPermissions.Warehouse.View)
+            .WithSummary("Inventory_ListWarehouses")
+            .WithDisplayName("List Warehouses API")
+            .Produces<ApiResponse<IReadOnlyList<WarehouseDto>>>();
     }
 }
