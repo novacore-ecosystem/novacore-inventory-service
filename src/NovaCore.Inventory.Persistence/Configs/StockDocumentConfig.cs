@@ -19,14 +19,10 @@ public sealed class StockDocumentConfig : IEntityTypeConfiguration<StockDocument
 
         builder
             .Property(x => x.Type)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
             .Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder

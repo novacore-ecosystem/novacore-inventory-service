@@ -19,8 +19,6 @@ public sealed class ReservationConfig : IEntityTypeConfiguration<Reservation>
 
         builder
             .Property(x => x.Status)
-            .HasConversion<string>()
-            .HasMaxLength(30)
             .IsRequired();
 
         builder
