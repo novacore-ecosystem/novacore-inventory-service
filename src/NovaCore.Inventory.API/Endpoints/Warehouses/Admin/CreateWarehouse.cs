@@ -14,10 +14,11 @@ public sealed class CreateWarehouseEndpoint : ICarterModule
         "# Create Warehouse API",
         "",
         "## User story",
-        "As a user with the right permission, I can create warehouse.",
+        "As a stock manager, I add a warehouse.",
         "",
         "## Notes",
         "- Requires permission `inventory-warehouse:manage`.",
+        "- `code` must be unique (409 when taken); the code, name and address have length limits.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

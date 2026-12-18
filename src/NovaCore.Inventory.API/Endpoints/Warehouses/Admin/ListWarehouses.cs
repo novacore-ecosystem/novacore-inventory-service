@@ -10,7 +10,7 @@ public sealed class ListWarehousesEndpoint : ICarterModule
         "# List Warehouses API",
         "",
         "## User story",
-        "As a user with the right permission, I can list warehouses.",
+        "As a stock manager, I list the warehouses.",
         "",
         "## Notes",
         "- Requires permission `inventory-warehouse:view`.",

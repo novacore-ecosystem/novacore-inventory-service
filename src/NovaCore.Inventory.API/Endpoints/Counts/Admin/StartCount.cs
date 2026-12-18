@@ -13,10 +13,11 @@ public sealed class StartCountEndpoint : ICarterModule
         "# Start Count API",
         "",
         "## User story",
-        "As a user with the right permission, I can start count.",
+        "As a stock manager, I open a stock count for a warehouse.",
         "",
         "## Notes",
         "- Requires permission `inventory-stock:manage`.",
+        "- `variantIds` limits the count to those variants; leave it empty to count everything stocked there. `note` has a length limit.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -12,11 +12,12 @@ public sealed class SetReorderPointEndpoint : ICarterModule
         "# Set Reorder Point API",
         "",
         "## User story",
-        "As a user with the right permission, I can set reorder point.",
+        "As a stock manager, I set the stock level at which a variant counts as low in a warehouse.",
         "",
         "## Notes",
         "- Requires permission `inventory-stock:manage`.",
         "- Route values: `variantId`.",
+        "- `reorderPoint` cannot be negative.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

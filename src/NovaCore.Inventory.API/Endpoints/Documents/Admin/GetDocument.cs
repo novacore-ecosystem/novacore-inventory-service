@@ -9,7 +9,7 @@ public sealed class GetDocumentEndpoint : ICarterModule
         "# Get Document API",
         "",
         "## User story",
-        "As a user with the right permission, I can get document.",
+        "As a stock manager, I read one stock document with its lines.",
         "",
         "## Notes",
         "- Requires permission `inventory-stock:view`.",

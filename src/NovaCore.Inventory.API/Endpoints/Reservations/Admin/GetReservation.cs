@@ -10,7 +10,7 @@ public sealed class GetReservationEndpoint : ICarterModule
         "# Get Reservation API",
         "",
         "## User story",
-        "As a user with the right permission, I can get reservation.",
+        "As an order service, I read a reservation by its reference.",
         "",
         "## Notes",
         "- Requires permission `inventory-reservation:view`.",

@@ -8,11 +8,12 @@ public sealed class CancelCountEndpoint : ICarterModule
         "# Cancel Count API",
         "",
         "## User story",
-        "As a user with the right permission, I can cancel count.",
+        "As a stock manager, I cancel a stock count that I no longer want to apply.",
         "",
         "## Notes",
         "- Requires permission `inventory-stock:manage`.",
         "- Route values: `id`.",
+        "- A count that is already completed or cancelled cannot be cancelled again.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

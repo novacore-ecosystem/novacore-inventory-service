@@ -15,11 +15,12 @@ public sealed class UpdateWarehouseEndpoint : ICarterModule
         "# Update Warehouse API",
         "",
         "## User story",
-        "As a user with the right permission, I can update warehouse.",
+        "As a stock manager, I change a warehouse's name, address, active state or default flag.",
         "",
         "## Notes",
         "- Requires permission `inventory-warehouse:manage`.",
         "- Route values: `id`.",
+        "- The default warehouse must stay active, and another warehouse must be named default before this one stops being default.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -8,11 +8,12 @@ public sealed class ConfirmDocumentEndpoint : ICarterModule
         "# Confirm Document API",
         "",
         "## User story",
-        "As a user with the right permission, I can confirm document.",
+        "As a stock manager, I confirm a draft document so it moves the stock.",
         "",
         "## Notes",
         "- Requires permission `inventory-stock:manage`.",
         "- Route values: `id`.",
+        "- A document that is already confirmed or cancelled cannot be confirmed.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

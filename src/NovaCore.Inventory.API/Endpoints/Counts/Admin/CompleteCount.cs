@@ -8,11 +8,12 @@ public sealed class CompleteCountEndpoint : ICarterModule
         "# Complete Count API",
         "",
         "## User story",
-        "As a user with the right permission, I can complete count.",
+        "As a stock manager, I finish a stock count so the counted quantities correct the stock.",
         "",
         "## Notes",
         "- Requires permission `inventory-stock:manage`.",
         "- Route values: `id`.",
+        "- At least one line must have been counted. A count that is already completed or cancelled cannot be completed.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

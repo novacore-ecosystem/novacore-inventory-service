@@ -10,11 +10,12 @@ public sealed class RecordCountEndpoint : ICarterModule
         "# Record Count API",
         "",
         "## User story",
-        "As a user with the right permission, I can record count.",
+        "As a stock manager, I enter counted quantities into an open count.",
         "",
         "## Notes",
         "- Requires permission `inventory-stock:manage`.",
         "- Route values: `id`.",
+        "- `lines` is required and each item is `variantId` and `counted` (not negative). The variant must be part of the count.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

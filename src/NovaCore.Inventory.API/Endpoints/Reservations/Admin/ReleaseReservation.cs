@@ -11,11 +11,12 @@ public sealed class ReleaseReservationEndpoint : ICarterModule
         "# Release Reservation API",
         "",
         "## User story",
-        "As a user with the right permission, I can release reservation.",
+        "As an order service, I give the held stock back, for example when an order is cancelled.",
         "",
         "## Notes",
         "- Requires permission `inventory-reservation:manage`.",
         "- Route values: `reference`.",
+        "- Only an active reservation can be released (409 otherwise). `reason` is optional.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

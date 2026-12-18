@@ -8,7 +8,7 @@ public sealed class GetVariantStockEndpoint : ICarterModule
         "# Get Variant Stock API",
         "",
         "## User story",
-        "As a user with the right permission, I can get variant stock.",
+        "As a stock manager, I see the stock of one variant in every warehouse.",
         "",
         "## Notes",
         "- Requires permission `inventory-stock:view`.",

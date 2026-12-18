@@ -9,10 +9,11 @@ public sealed class SearchMovementsEndpoint : ICarterModule
         "# Search Movements API",
         "",
         "## User story",
-        "As a user with the right permission, I can search movements.",
+        "As a stock manager, I review the history of stock movements.",
         "",
         "## Notes",
         "- Requires permission `inventory-stock:view`.",
+        "- Filter by `variantId`, `warehouseId`, `type` and `reference`. `page` starts at 1.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

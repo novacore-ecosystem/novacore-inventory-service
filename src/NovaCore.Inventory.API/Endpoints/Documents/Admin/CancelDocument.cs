@@ -8,11 +8,12 @@ public sealed class CancelDocumentEndpoint : ICarterModule
         "# Cancel Document API",
         "",
         "## User story",
-        "As a user with the right permission, I can cancel document.",
+        "As a stock manager, I cancel a draft stock document.",
         "",
         "## Notes",
         "- Requires permission `inventory-stock:manage`.",
         "- Route values: `id`.",
+        "- A document that is already confirmed or cancelled cannot be cancelled.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

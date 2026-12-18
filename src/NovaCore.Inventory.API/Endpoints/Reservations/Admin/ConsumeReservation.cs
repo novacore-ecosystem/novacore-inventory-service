@@ -9,11 +9,12 @@ public sealed class ConsumeReservationEndpoint : ICarterModule
         "# Consume Reservation API",
         "",
         "## User story",
-        "As a user with the right permission, I can consume reservation.",
+        "As an order service, I turn a reservation into a sale once the order is fulfilled.",
         "",
         "## Notes",
         "- Requires permission `inventory-reservation:manage`.",
         "- Route values: `reference`.",
+        "- `reference` is the key used when the stock was held. Only an active reservation can be consumed (409 otherwise).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

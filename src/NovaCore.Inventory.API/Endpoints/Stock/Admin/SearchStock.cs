@@ -9,10 +9,11 @@ public sealed class SearchStockEndpoint : ICarterModule
         "# Search Stock API",
         "",
         "## User story",
-        "As a user with the right permission, I can search stock.",
+        "As a stock manager, I list stock levels across warehouses.",
         "",
         "## Notes",
         "- Requires permission `inventory-stock:view`.",
+        "- Set `lowOnly` true to see only variants at or below their reorder point.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
