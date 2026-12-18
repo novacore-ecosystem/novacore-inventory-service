@@ -5,24 +5,33 @@ namespace NovaCore.Inventory.API.Endpoints.Documents.Admin;
 
 public sealed class GetDocumentEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Get Document API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can get document.",
+        "",
+        "## Notes",
+        "- Requires permission `inventory-stock:view`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapGet(
-                "/admin/documents/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var query = new GetDocumentQuery(id);
-                    var result = await sender.Send(query, ct);
-                    return ApiResponse<DocumentDto>.Ok(result);
-                })
-            .WithTags("Documents (Admin)")
-            .RequirePermissions(InventoryPermissions.Stock.View)
-            .WithSummary("Inventory_GetDocument")
-            .WithDisplayName("Get Document API")
-            .Produces<ApiResponse<DocumentDto>>();
+        app.MapGet("/admin/documents/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var query = new GetDocumentQuery(id);
+            var result = await sender.Send(query, ct);
+            return ApiResponse<DocumentDto>.Ok(result);
+        })
+        .WithTags("Documents (Admin)")
+        .RequirePermissions(InventoryPermissions.Stock.View)
+        .WithSummary("Inventory_GetDocument")
+        .WithDisplayName("Get Document API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<DocumentDto>>();
     }
 }

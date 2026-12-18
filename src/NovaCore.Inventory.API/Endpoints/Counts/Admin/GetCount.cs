@@ -5,24 +5,33 @@ namespace NovaCore.Inventory.API.Endpoints.Counts.Admin;
 
 public sealed class GetCountEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Get Count API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can get count.",
+        "",
+        "## Notes",
+        "- Requires permission `inventory-stock:view`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapGet(
-                "/admin/counts/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var query = new GetCountQuery(id);
-                    var result = await sender.Send(query, ct);
-                    return ApiResponse<CountDto>.Ok(result);
-                })
-            .WithTags("Counts (Admin)")
-            .RequirePermissions(InventoryPermissions.Stock.View)
-            .WithSummary("Inventory_GetCount")
-            .WithDisplayName("Get Count API")
-            .Produces<ApiResponse<CountDto>>();
+        app.MapGet("/admin/counts/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var query = new GetCountQuery(id);
+            var result = await sender.Send(query, ct);
+            return ApiResponse<CountDto>.Ok(result);
+        })
+        .WithTags("Counts (Admin)")
+        .RequirePermissions(InventoryPermissions.Stock.View)
+        .WithSummary("Inventory_GetCount")
+        .WithDisplayName("Get Count API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<CountDto>>();
     }
 }

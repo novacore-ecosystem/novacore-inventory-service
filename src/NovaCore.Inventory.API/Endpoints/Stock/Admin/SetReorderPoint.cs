@@ -8,28 +8,37 @@ public sealed record SetReorderPointRequest(
 
 public sealed class SetReorderPointEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Set Reorder Point API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can set reorder point.",
+        "",
+        "## Notes",
+        "- Requires permission `inventory-stock:manage`.",
+        "- Route values: `variantId`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPut(
-                "/admin/stock/variants/{variantId:guid}/reorder-point",
-                async (
-                    [FromRoute] Guid variantId,
-                    [FromBody] SetReorderPointRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var command = new SetReorderPointCommand(
-                        variantId,
-                        request.WarehouseId,
-                        request.ReorderPoint);
-                    await sender.Send(command, ct);
-                    return ApiResponse<bool>.Ok(true);
-                })
-            .WithTags("Stock (Admin)")
-            .RequirePermissions(InventoryPermissions.Stock.Manage)
-            .WithSummary("Inventory_SetReorderPoint")
-            .WithDisplayName("Set Reorder Point API")
-            .Produces<ApiResponse<bool>>();
+        app.MapPut("/admin/stock/variants/{variantId:guid}/reorder-point", async (
+            [FromRoute] Guid variantId,
+            [FromBody] SetReorderPointRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var command = new SetReorderPointCommand(
+                variantId,
+                request.WarehouseId,
+                request.ReorderPoint);
+            await sender.Send(command, ct);
+            return ApiResponse<bool>.Ok(true);
+        })
+        .WithTags("Stock (Admin)")
+        .RequirePermissions(InventoryPermissions.Stock.Manage)
+        .WithSummary("Inventory_SetReorderPoint")
+        .WithDisplayName("Set Reorder Point API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<bool>>();
     }
 }

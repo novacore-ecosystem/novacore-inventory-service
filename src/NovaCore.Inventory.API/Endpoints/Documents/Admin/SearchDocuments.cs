@@ -7,32 +7,44 @@ namespace NovaCore.Inventory.API.Endpoints.Documents.Admin;
 
 public sealed class SearchDocumentsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Search Documents API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can search documents.",
+        "",
+        "## Notes",
+        "- Requires permission `inventory-stock:view`.",
+        "",
+        "## Values",
+        "- `type`: `Receipt` | `Issue` | `Transfer` | `Adjustment`",
+        "- `status`: `Draft` | `Confirmed` | `Cancelled`",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapGet(
-                "/admin/documents",
-                async (
-                    [FromQuery] DocumentType? type,
-                    [FromQuery] DocumentStatus? status,
-                    [FromQuery] int? page,
-                    [FromQuery] int? pageSize,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var filter = new DocumentFilter(
-                        type,
-                        status,
-                        page ?? 1,
-                        pageSize ?? 20);
-                    var query = new SearchDocumentsQuery(filter);
-                    var result = await sender.Send(query, ct);
-                    return ApiResponse<PaginatedResult<DocumentDto>>.Ok(result);
-                })
-            .WithTags("Documents (Admin)")
-            .RequirePermissions(InventoryPermissions.Stock.View)
-            .WithSummary("Inventory_SearchDocuments")
-            .WithDisplayName("Search Documents API")
-            .Produces<ApiResponse<PaginatedResult<DocumentDto>>>();
+        app.MapGet("/admin/documents", async (
+            [FromQuery] DocumentType? type,
+            [FromQuery] DocumentStatus? status,
+            [FromQuery] int? page,
+            [FromQuery] int? pageSize,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var filter = new DocumentFilter(
+                type,
+                status,
+                page ?? 1,
+                pageSize ?? 20);
+            var query = new SearchDocumentsQuery(filter);
+            var result = await sender.Send(query, ct);
+            return ApiResponse<PaginatedResult<DocumentDto>>.Ok(result);
+        })
+        .WithTags("Documents (Admin)")
+        .RequirePermissions(InventoryPermissions.Stock.View)
+        .WithSummary("Inventory_SearchDocuments")
+        .WithDisplayName("Search Documents API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<PaginatedResult<DocumentDto>>>();
     }
 }
