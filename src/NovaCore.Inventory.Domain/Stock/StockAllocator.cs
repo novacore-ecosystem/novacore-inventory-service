@@ -1,12 +1,12 @@
 namespace NovaCore.Inventory.Domain.Stock;
 
 /// <summary>
-/// Decides which quantities a request takes, and from which warehouses.
+/// Decides which quantities a request takes, and from which warehouses
 /// </summary>
 public static class StockAllocator
 {
     /// <summary>
-    /// Turns what is bought into what has to be counted: bundles become their contents.
+    /// Turns what is bought into what has to be counted: bundles become their contents
     /// </summary>
     /// <param name="demands">What is bought</param>
     /// <param name="items">Known items by variant id, including bundle contents</param>
@@ -25,18 +25,25 @@ public static class StockAllocator
             .ToList();
 
         var unknown = needed
-            .Where(x => !items.TryGetValue(x.VariantId, out var item) || item.IsRemoved)
-            .Select(x => new Shortage(x.VariantId, x.Quantity, 0))
+            .Where(x => !items.TryGetValue(
+                x.VariantId,
+                out var item) || item.IsRemoved)
+            .Select(x => new Shortage(
+                x.VariantId,
+                x.Quantity,
+                0))
             .ToList();
         var counted = needed
-            .Where(x => items.TryGetValue(x.VariantId, out var item) && item.CountsStock)
+            .Where(x => items.TryGetValue(
+                x.VariantId,
+                out var item) && item.CountsStock)
             .ToList();
 
         return (counted, unknown);
     }
 
     /// <summary>
-    /// Picks the warehouses, the default one first and then the fullest.
+    /// Picks the warehouses, the default one first and then the fullest
     /// </summary>
     /// <param name="demands">Counted demands</param>
     /// <param name="levels">Levels of those variants in warehouses in use</param>
@@ -59,7 +66,11 @@ public static class StockAllocator
             var available = candidates.Sum(x => x.Available);
             if (available < demand.Quantity)
             {
-                shortages.Add(new Shortage(demand.VariantId, demand.Quantity, available));
+                shortages.Add(
+                    new Shortage(
+                        demand.VariantId,
+                        demand.Quantity,
+                        available));
                 continue;
             }
 
@@ -78,7 +89,7 @@ public static class StockAllocator
     }
 
     /// <summary>
-    /// Lists the variants one line stands for.
+    /// Lists the variants one line stands for
     /// </summary>
     /// <param name="demand">Demand</param>
     /// <param name="items">Items by variant id</param>
@@ -91,6 +102,8 @@ public static class StockAllocator
             return [demand];
 
         return item.Components
-            .Select(x => new Demand(x.ComponentVariantId, x.Quantity * demand.Quantity));
+            .Select(x => new Demand(
+                x.ComponentVariantId,
+                x.Quantity * demand.Quantity));
     }
 }

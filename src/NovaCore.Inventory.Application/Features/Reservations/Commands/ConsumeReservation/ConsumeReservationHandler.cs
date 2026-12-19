@@ -1,6 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-using NovaCore.Inventory.Application.Common;
-
 namespace NovaCore.Inventory.Application.Features.Reservations.Commands.ConsumeReservation;
 
 public sealed class ConsumeReservationHandler(
@@ -18,7 +15,7 @@ public sealed class ConsumeReservationHandler(
     }
 
     /// <summary>
-    /// Sells what is set aside; consuming again changes nothing.
+    /// Sells what is set aside; consuming again changes nothing
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>
@@ -26,7 +23,9 @@ public sealed class ConsumeReservationHandler(
         ConsumeReservationCommand request,
         CancellationToken ct)
     {
-        var reservation = await reservationStore.FindAsync(request.Reference, ct)
+        var reservation = await reservationStore.FindAsync(
+            request.Reference,
+            ct)
             ?? throw new NotFoundException(nameof(Reservation), request.Reference);
         if (reservation.Status == ReservationStatus.Consumed) return true;
         if (reservation.Status != ReservationStatus.Active)

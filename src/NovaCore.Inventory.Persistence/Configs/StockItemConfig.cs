@@ -8,27 +8,33 @@ public sealed class StockItemConfig : IEntityTypeConfiguration<StockItem>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Sku)
+        builder
+            .Property(x => x.Sku)
             .HasMaxLength(StockItem.MaxSkuLength)
             .IsRequired();
 
-        builder.Property(x => x.ProductName)
+        builder
+            .Property(x => x.ProductName)
             .HasMaxLength(StockItem.MaxNameLength)
             .IsRequired();
 
-        builder.Property(x => x.VariantName)
+        builder
+            .Property(x => x.VariantName)
             .HasMaxLength(StockItem.MaxNameLength)
             .IsRequired();
 
-        builder.HasMany(x => x.Components)
+        builder
+            .HasMany(x => x.Components)
             .WithOne()
             .HasForeignKey(x => x.ItemId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        builder.Navigation(x => x.Components)
+        builder
+            .Navigation(x => x.Components)
             .AutoInclude();
 
         builder.HasIndex(x => x.ProductId);

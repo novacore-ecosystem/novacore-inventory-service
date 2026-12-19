@@ -1,4 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
 using NovaCore.Inventory.Application.Features.Documents.Common;
 
 namespace NovaCore.Inventory.Application.Features.Documents.Commands.ConfirmDocument;
@@ -18,7 +17,7 @@ public sealed class ConfirmDocumentHandler(
     }
 
     /// <summary>
-    /// Posts a draft.
+    /// Posts a draft
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

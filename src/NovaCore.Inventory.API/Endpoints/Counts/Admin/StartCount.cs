@@ -1,7 +1,6 @@
-using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Counts.Commands.StartCount;
 
-namespace NovaCore.Inventory.API.Endpoints.Counts;
+namespace NovaCore.Inventory.API.Endpoints.Counts.Admin;
 
 public sealed record StartCountRequest(
     Guid WarehouseId,
@@ -10,9 +9,20 @@ public sealed record StartCountRequest(
 
 public sealed class StartCountEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Start Count API",
+        "",
+        "## User story",
+        "As a stock manager, I open a stock count for a warehouse.",
+        "",
+        "## Notes",
+        "- Requires permission `inventory-stock:manage`.",
+        "- `variantIds` limits the count to those variants; leave it empty to count everything stocked there. `note` has a length limit.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/counts", async (
+        app.MapPost("/admin/counts", async (
             [FromBody] StartCountRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
@@ -24,10 +34,11 @@ public sealed class StartCountEndpoint : ICarterModule
             var id = await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("Counts")
+        .WithTags("Counts (Admin)")
         .RequirePermissions(InventoryPermissions.Stock.Manage)
         .WithSummary("Inventory_StartCount")
         .WithDisplayName("Start Count API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<Guid>>();
     }
 }

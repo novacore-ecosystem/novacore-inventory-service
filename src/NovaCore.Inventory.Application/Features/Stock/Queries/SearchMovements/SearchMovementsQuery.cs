@@ -1,5 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-
 namespace NovaCore.Inventory.Application.Features.Stock.Queries.SearchMovements;
 
 public sealed record MovementDto(
@@ -14,4 +12,5 @@ public sealed record MovementDto(
     string Note,
     DateTime OccurredAt);
 
-public sealed record SearchMovementsQuery(MovementFilter Filter) : IQuery<PaginatedResult<MovementDto>>;
+public sealed record SearchMovementsQuery(
+    MovementFilter Filter) : IQuery<PaginatedResult<MovementDto>>;

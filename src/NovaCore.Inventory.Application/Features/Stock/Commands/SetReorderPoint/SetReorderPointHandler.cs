@@ -1,6 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-using NovaCore.Inventory.Application.Common;
-
 namespace NovaCore.Inventory.Application.Features.Stock.Commands.SetReorderPoint;
 
 public sealed class SetReorderPointHandler(
@@ -18,7 +15,7 @@ public sealed class SetReorderPointHandler(
     }
 
     /// <summary>
-    /// Sets the threshold on the level, opening the level when needed.
+    /// Sets the threshold on the level, opening the level when needed
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

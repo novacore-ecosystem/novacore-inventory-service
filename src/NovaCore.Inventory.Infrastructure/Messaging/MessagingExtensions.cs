@@ -10,7 +10,6 @@ using NovaCore.BuildingBlock.Messaging.Mongo.Configuration;
 using NovaCore.BuildingBlock.Messaging.Outbox;
 using NovaCore.BuildingBlock.Messaging.Outbox.Configuration;
 using NovaCore.BuildingBlock.Persistence.Ef.AuditOutbox;
-using NovaCore.Inventory.Infrastructure.Messaging.Configuration;
 using NovaCore.Inventory.Infrastructure.Messaging.Consumers;
 
 namespace NovaCore.Inventory.Infrastructure.Messaging;
@@ -20,7 +19,7 @@ public static class MessagingExtensions
     private const string _defaultDatabase = "nova_core";
 
     /// <summary>
-    /// Registers the event consumers and the inbox that retries them.
+    /// Registers the event consumers and the inbox that retries them
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -29,7 +28,8 @@ public static class MessagingExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.Configure<MessagingSourceSettings>(configuration.GetSection(MessagingSourceSettings.Section));
+        services.Configure<MessagingSourceSettings>(
+            configuration.GetSection(MessagingSourceSettings.Section));
         services.AddSingleton<IIntegrationEventConsumer, TenancyEventConsumer>();
         services.AddSingleton<IIntegrationEventConsumer, VariantCreatedConsumer>();
         services.AddSingleton<IIntegrationEventConsumer, VariantUpdatedConsumer>();
@@ -51,7 +51,7 @@ public static class MessagingExtensions
     }
 
     /// <summary>
-    /// Registers Kafka and the Mongo-backed outbox that feeds it.
+    /// Registers Kafka and the Mongo-backed outbox that feeds it
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -60,8 +60,12 @@ public static class MessagingExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var kafka = configuration.GetSection("Kafka").Get<KafkaOptions>() ?? new();
-        var outbox = configuration.GetSection("Outbox").Get<OutboxOptions>() ?? new();
+        var kafka = configuration
+            .GetSection("Kafka")
+            .Get<KafkaOptions>() ?? new();
+        var outbox = configuration
+            .GetSection("Outbox")
+            .Get<OutboxOptions>() ?? new();
         outbox.TopicPrefix = ServiceNames.Self;
 
         services.AddKafkaMessaging(ServiceNames.Self, kafka);
@@ -75,7 +79,7 @@ public static class MessagingExtensions
     }
 
     /// <summary>
-    /// Opens the Mongo database of the message stores.
+    /// Opens the Mongo database of the message stores
     /// </summary>
     /// <param name="configuration">Configuration</param>
     /// <returns>The database</returns>
@@ -84,11 +88,12 @@ public static class MessagingExtensions
         var connectionString = configuration.GetConnectionString("MongoDB")
             ?? throw new InvalidOperationException("ConnectionStrings:MongoDB is not configured.");
 
-        return new MongoClient(connectionString).GetDatabase(configuration["Mongo:Database"] ?? _defaultDatabase);
+        return new MongoClient(connectionString).GetDatabase(
+            configuration["Mongo:Database"] ?? _defaultDatabase);
     }
 
     /// <summary>
-    /// Builds inbox options whose retries double from two seconds up to five minutes.
+    /// Builds inbox options whose retries double from two seconds up to five minutes
     /// </summary>
     /// <param name="configuration">Configuration</param>
     /// <returns>Options, overridden by the Inbox section</returns>

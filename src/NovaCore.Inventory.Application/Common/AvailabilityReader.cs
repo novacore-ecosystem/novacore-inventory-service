@@ -1,16 +1,14 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-
 namespace NovaCore.Inventory.Application.Common;
 
 /// <summary>
-/// Tells how many of each variant can be sold.
+/// Tells how many of each variant can be sold
 /// </summary>
 public sealed class AvailabilityReader(
     IStockStore stockStore,
     IWarehouseStore warehouseStore)
 {
     /// <summary>
-    /// Reads the availability of variants.
+    /// Reads the availability of variants
     /// </summary>
     /// <param name="variantIds">Variant ids</param>
     /// <returns>Availability by variant id</returns>
@@ -32,7 +30,9 @@ public sealed class AvailabilityReader(
             .Where(x => x.IsActive)
             .Select(x => x.Id)
             .ToHashSet();
-        var levels = await stockStore.ListLevelsAsync([.. variantIds.Union(partIds)], ct);
+        var levels = await stockStore.ListLevelsAsync(
+            [.. variantIds.Union(partIds)],
+            ct);
         var available = levels
             .Where(x => activeIds.Contains(x.WarehouseId))
             .GroupBy(x => x.VariantId)

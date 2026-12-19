@@ -6,13 +6,13 @@ public sealed record HoldResult(
     string FailureCode = "")
 {
     /// <summary>
-    /// The request was carried out.
+    /// The request was carried out
     /// </summary>
     /// <returns>The result</returns>
     public static HoldResult Done() => new(true, []);
 
     /// <summary>
-    /// There is not enough of something.
+    /// There is not enough of something
     /// </summary>
     /// <param name="shortages">Shortages</param>
     /// <returns>The result</returns>
@@ -22,7 +22,7 @@ public sealed record HoldResult(
         "InsufficientStock");
 
     /// <summary>
-    /// The reference was already given up.
+    /// The reference was already given up
     /// </summary>
     /// <returns>The result</returns>
     public static HoldResult Gone() => new(

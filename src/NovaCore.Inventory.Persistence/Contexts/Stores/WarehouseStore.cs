@@ -1,9 +1,7 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-using NovaCore.Inventory.Persistence.Engine;
-
 namespace NovaCore.Inventory.Persistence.Contexts.Stores;
 
-public sealed class WarehouseStore(InventoryDbContext context) : IWarehouseStore, IPersistenceService
+public sealed class WarehouseStore(
+    InventoryDbContext context) : IWarehouseStore, IPersistenceService
 {
     public async Task<Warehouse?> FindAsync(
         Guid id,
@@ -13,7 +11,8 @@ public sealed class WarehouseStore(InventoryDbContext context) : IWarehouseStore
             .FirstOrDefaultAsync(x => x.Id == id, ct);
     }
 
-    public async Task<Warehouse?> FindDefaultAsync(CancellationToken ct = default)
+    public async Task<Warehouse?> FindDefaultAsync(
+        CancellationToken ct = default)
     {
         return await context.Warehouses
             .Where(x => x.IsDefault)
@@ -21,7 +20,8 @@ public sealed class WarehouseStore(InventoryDbContext context) : IWarehouseStore
             .FirstOrDefaultAsync(ct);
     }
 
-    public async Task<IReadOnlyList<Warehouse>> ListAsync(CancellationToken ct = default)
+    public async Task<IReadOnlyList<Warehouse>> ListAsync(
+        CancellationToken ct = default)
     {
         return await context.Warehouses
             .OrderBy(x => x.Code)

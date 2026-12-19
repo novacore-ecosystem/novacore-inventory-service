@@ -1,9 +1,7 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-
 namespace NovaCore.Inventory.Application.Common;
 
 /// <summary>
-/// Holds, sells and returns stock under a reference; repeating a request changes nothing.
+/// Holds, sells and returns stock under a reference; repeating a request changes nothing
 /// </summary>
 /// <remarks>
 /// Every method expects to run inside a stock transaction, which saves.
@@ -16,7 +14,7 @@ public sealed class ReservationDesk(
     TimeProvider timeProvider)
 {
     /// <summary>
-    /// Sets stock aside.
+    /// Sets stock aside
     /// </summary>
     /// <param name="reference">Reference</param>
     /// <param name="demands">What is wanted</param>
@@ -43,7 +41,9 @@ public sealed class ReservationDesk(
         var context = Context(reference, note: null);
         foreach (var allocation in plan.Allocations)
         {
-            var movement = allocation.Level.Reserve(allocation.Quantity, context);
+            var movement = allocation.Level.Reserve(
+                allocation.Quantity,
+                context);
             stockStore.Add(movement);
         }
 
@@ -53,7 +53,7 @@ public sealed class ReservationDesk(
     }
 
     /// <summary>
-    /// Takes stock out at once, or sells what the reference already holds.
+    /// Takes stock out at once, or sells what the reference already holds
     /// </summary>
     /// <param name="reference">Reference</param>
     /// <param name="demands">What is wanted</param>
@@ -98,7 +98,7 @@ public sealed class ReservationDesk(
     }
 
     /// <summary>
-    /// Sells what an active reservation holds.
+    /// Sells what an active reservation holds
     /// </summary>
     /// <param name="reservation">Reservation</param>
     public async Task SellAsync(
@@ -121,7 +121,7 @@ public sealed class ReservationDesk(
     }
 
     /// <summary>
-    /// Puts what an active reservation holds back on sale.
+    /// Puts what an active reservation holds back on sale
     /// </summary>
     /// <param name="reservation">Reservation</param>
     /// <param name="reason">Reason</param>
@@ -146,7 +146,7 @@ public sealed class ReservationDesk(
     }
 
     /// <summary>
-    /// Undoes whatever was done under a reference, and refuses it from now on.
+    /// Undoes whatever was done under a reference, and refuses it from now on
     /// </summary>
     /// <param name="reference">Reference</param>
     /// <param name="reason">Reason</param>
@@ -179,7 +179,7 @@ public sealed class ReservationDesk(
     }
 
     /// <summary>
-    /// Takes back what was sold.
+    /// Takes back what was sold
     /// </summary>
     /// <param name="reservation">Reservation</param>
     /// <param name="reason">Reason</param>
@@ -207,7 +207,7 @@ public sealed class ReservationDesk(
     }
 
     /// <summary>
-    /// Starts a reservation; a new one with nothing in it cancels cleanly.
+    /// Starts a reservation; a new one with nothing in it cancels cleanly
     /// </summary>
     /// <param name="reference">Reference</param>
     /// <returns>The reservation</returns>
@@ -220,7 +220,7 @@ public sealed class ReservationDesk(
     }
 
     /// <summary>
-    /// Works out where the stock would come from.
+    /// Works out where the stock would come from
     /// </summary>
     /// <param name="demands">What is wanted</param>
     /// <returns>The plan, including variants that are unknown</returns>
@@ -271,7 +271,7 @@ public sealed class ReservationDesk(
     }
 
     /// <summary>
-    /// Describes why the ledger is written.
+    /// Describes why the ledger is written
     /// </summary>
     /// <param name="reference">Reference</param>
     /// <param name="note">Note</param>
@@ -285,7 +285,7 @@ public sealed class ReservationDesk(
             note);
 
     /// <summary>
-    /// Current time.
+    /// Current time
     /// </summary>
     /// <returns>UTC time</returns>
     private DateTime Now() => timeProvider.GetUtcNow().UtcDateTime;

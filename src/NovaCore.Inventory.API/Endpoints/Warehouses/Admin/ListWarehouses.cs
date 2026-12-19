@@ -1,15 +1,24 @@
-using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Warehouses.Common;
 using NovaCore.Inventory.Application.Features.Warehouses.Queries.GetWarehouses;
 using NovaCore.Inventory.Domain.Warehouses;
 
-namespace NovaCore.Inventory.API.Endpoints.Warehouses;
+namespace NovaCore.Inventory.API.Endpoints.Warehouses.Admin;
 
 public sealed class ListWarehousesEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# List Warehouses API",
+        "",
+        "## User story",
+        "As a stock manager, I list the warehouses.",
+        "",
+        "## Notes",
+        "- Requires permission `inventory-warehouse:view`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/warehouses", async (
+        app.MapGet("/admin/warehouses", async (
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
@@ -17,10 +26,11 @@ public sealed class ListWarehousesEndpoint : ICarterModule
             var result = await sender.Send(query, ct);
             return ApiResponse<IReadOnlyList<WarehouseDto>>.Ok(result);
         })
-        .WithTags("Warehouses")
+        .WithTags("Warehouses (Admin)")
         .RequirePermissions(InventoryPermissions.Warehouse.View)
         .WithSummary("Inventory_ListWarehouses")
         .WithDisplayName("List Warehouses API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<IReadOnlyList<WarehouseDto>>>();
     }
 }

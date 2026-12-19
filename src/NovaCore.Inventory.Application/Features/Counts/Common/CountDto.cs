@@ -16,7 +16,7 @@ public sealed record CountDto(
     IReadOnlyList<CountLineDto> Lines)
 {
     /// <summary>
-    /// Shapes a count for the caller.
+    /// Shapes a count for the caller
     /// </summary>
     /// <param name="count">Count</param>
     /// <returns>The shape</returns>
@@ -24,7 +24,11 @@ public sealed record CountDto(
     {
         var lines = count.Lines
             .OrderBy(x => x.Id)
-            .Select(x => new CountLineDto(x.VariantId, x.Expected, x.Counted, x.Difference))
+            .Select(x => new CountLineDto(
+                x.VariantId,
+                x.Expected,
+                x.Counted,
+                x.Difference))
             .ToList();
 
         return new CountDto(

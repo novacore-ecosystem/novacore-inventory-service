@@ -8,7 +8,8 @@ public sealed class StockCountLineConfig : IEntityTypeConfiguration<StockCountLi
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
     }
 }

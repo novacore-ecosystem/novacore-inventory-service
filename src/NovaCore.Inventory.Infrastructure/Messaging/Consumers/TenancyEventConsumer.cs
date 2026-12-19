@@ -1,17 +1,14 @@
 using System.Text.Json;
 
-using MediatR;
 
 using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Messaging.Abstractions;
 using NovaCore.Inventory.Application.Features.Events.Commands.ApplyTenantVersion;
-using NovaCore.Inventory.Infrastructure.Messaging.Configuration;
-using NovaCore.Inventory.Infrastructure.Tenancy;
 
 namespace NovaCore.Inventory.Infrastructure.Messaging.Consumers;
 
 /// <summary>
-/// Drops cached tenant settings when the tenant service changes them.
+/// Drops cached tenant settings when the tenant service changes them
 /// </summary>
 public sealed class TenancyEventConsumer(
     ITenantRunner tenantRunner,
@@ -34,7 +31,9 @@ public sealed class TenancyEventConsumer(
         // Runs as the host: the change is about the tenant's settings, not its data
         await tenantRunner.RunAsync(
             tenantId: null,
-            (services, token) => services.GetRequiredService<ISender>().Send(command, token),
+            (services, token) => services
+                .GetRequiredService<ISender>()
+                .Send(command, token),
             ct);
     }
 }

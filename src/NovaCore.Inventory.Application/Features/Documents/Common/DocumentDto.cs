@@ -17,7 +17,7 @@ public sealed record DocumentDto(
     IReadOnlyList<DocumentLineDto> Lines)
 {
     /// <summary>
-    /// Shapes a document for the caller.
+    /// Shapes a document for the caller
     /// </summary>
     /// <param name="document">Document</param>
     /// <returns>The shape</returns>
@@ -25,7 +25,10 @@ public sealed record DocumentDto(
     {
         var lines = document.Lines
             .OrderBy(x => x.Id)
-            .Select(x => new DocumentLineDto(x.VariantId, x.Quantity, x.UnitCost))
+            .Select(x => new DocumentLineDto(
+                x.VariantId,
+                x.Quantity,
+                x.UnitCost))
             .ToList();
 
         return new DocumentDto(

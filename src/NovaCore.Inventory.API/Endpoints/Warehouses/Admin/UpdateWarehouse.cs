@@ -1,8 +1,7 @@
-using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Warehouses.Commands.UpdateWarehouse;
 using NovaCore.Inventory.Domain.Warehouses;
 
-namespace NovaCore.Inventory.API.Endpoints.Warehouses;
+namespace NovaCore.Inventory.API.Endpoints.Warehouses.Admin;
 
 public sealed record UpdateWarehouseRequest(
     string Name,
@@ -12,9 +11,21 @@ public sealed record UpdateWarehouseRequest(
 
 public sealed class UpdateWarehouseEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Update Warehouse API",
+        "",
+        "## User story",
+        "As a stock manager, I change a warehouse's name, address, active state or default flag.",
+        "",
+        "## Notes",
+        "- Requires permission `inventory-warehouse:manage`.",
+        "- Route values: `id`.",
+        "- The default warehouse must stay active, and another warehouse must be named default before this one stops being default.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/warehouses/{id:guid}", async (
+        app.MapPut("/admin/warehouses/{id:guid}", async (
             [FromRoute] Guid id,
             [FromBody] UpdateWarehouseRequest request,
             [FromServices] ISender sender,
@@ -29,10 +40,11 @@ public sealed class UpdateWarehouseEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<bool>.Ok(true);
         })
-        .WithTags("Warehouses")
+        .WithTags("Warehouses (Admin)")
         .RequirePermissions(InventoryPermissions.Warehouse.Manage)
         .WithSummary("Inventory_UpdateWarehouse")
         .WithDisplayName("Update Warehouse API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<bool>>();
     }
 }

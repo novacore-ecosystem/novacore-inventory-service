@@ -1,5 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-
 namespace NovaCore.Inventory.Application.Features.Documents.Commands.CancelDocument;
 
 public sealed class CancelDocumentHandler(
@@ -16,7 +14,7 @@ public sealed class CancelDocumentHandler(
     }
 
     /// <summary>
-    /// Drops a draft.
+    /// Drops a draft
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

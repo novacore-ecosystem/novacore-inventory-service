@@ -7,7 +7,7 @@ namespace NovaCore.Inventory.Infrastructure;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Registers settings and events.
+    /// Registers settings and events
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -16,7 +16,8 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.Configure<InventorySettings>(configuration.GetSection(InventorySettings.Section));
+        services.Configure<InventorySettings>(
+            configuration.GetSection(InventorySettings.Section));
         services
             .AddAppLogger()
             .AddMessaging(configuration);

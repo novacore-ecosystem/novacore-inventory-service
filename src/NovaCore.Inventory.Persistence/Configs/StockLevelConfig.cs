@@ -8,15 +8,18 @@ public sealed class StockLevelConfig : IEntityTypeConfiguration<StockLevel>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.HasOne<Warehouse>()
+        builder
+            .HasOne<Warehouse>()
             .WithMany()
             .HasForeignKey(x => x.WarehouseId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasIndex(x => new { x.WarehouseId, x.VariantId })
+        builder
+            .HasIndex(x => new { x.WarehouseId, x.VariantId })
             .IsUnique();
         builder.HasIndex(x => x.VariantId);
 

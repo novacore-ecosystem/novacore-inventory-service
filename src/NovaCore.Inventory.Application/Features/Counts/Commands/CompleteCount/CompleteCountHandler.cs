@@ -1,6 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-using NovaCore.Inventory.Application.Common;
-
 namespace NovaCore.Inventory.Application.Features.Counts.Commands.CompleteCount;
 
 public sealed class CompleteCountHandler(
@@ -19,7 +16,7 @@ public sealed class CompleteCountHandler(
     }
 
     /// <summary>
-    /// Applies the differences found to the current quantities.
+    /// Applies the differences found to the current quantities
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

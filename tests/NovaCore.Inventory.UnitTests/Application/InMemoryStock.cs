@@ -13,26 +13,35 @@ internal sealed class InMemoryStock : IStockStore, IReservationStore, IWarehouse
     public List<Reservation> Reservations { get; } = [];
     public List<Warehouse> Warehouses { get; } = [];
 
-    public Task<IReadOnlyList<StockItem>> ListItemsAsync(IReadOnlyCollection<Guid> variantIds, CancellationToken ct = default)
+    public Task<IReadOnlyList<StockItem>> ListItemsAsync(
+        IReadOnlyCollection<Guid> variantIds,
+        CancellationToken ct = default)
         => Task.FromResult<IReadOnlyList<StockItem>>([.. Items.Where(x => variantIds.Contains(x.Id))]);
 
-    public Task<IReadOnlyList<StockItem>> ListItemsByProductAsync(Guid productId, CancellationToken ct = default)
+    public Task<IReadOnlyList<StockItem>> ListItemsByProductAsync(
+        Guid productId,
+        CancellationToken ct = default)
         => Task.FromResult<IReadOnlyList<StockItem>>([.. Items.Where(x => x.ProductId == productId)]);
 
-    public Task<IReadOnlyList<StockLevel>> ListLevelsAsync(IReadOnlyCollection<Guid> variantIds, CancellationToken ct = default)
+    public Task<IReadOnlyList<StockLevel>> ListLevelsAsync(
+        IReadOnlyCollection<Guid> variantIds,
+        CancellationToken ct = default)
         => Task.FromResult<IReadOnlyList<StockLevel>>([.. Levels.Where(x => variantIds.Contains(x.VariantId))]);
 
-    public Task<IReadOnlyList<StockLevel>> ListWarehouseLevelsAsync(Guid warehouseId, CancellationToken ct = default)
+    public Task<IReadOnlyList<StockLevel>> ListWarehouseLevelsAsync(
+        Guid warehouseId,
+        CancellationToken ct = default)
         => Task.FromResult<IReadOnlyList<StockLevel>>([.. Levels.Where(x => x.WarehouseId == warehouseId)]);
 
     public void Add(StockItem item) => Items.Add(item);
-
     public void Add(StockLevel level) => Levels.Add(level);
-
     public void Add(StockMovement movement) => Movements.Add(movement);
 
-    Task<Reservation?> IReservationStore.FindAsync(string reference, CancellationToken ct)
-        => Task.FromResult(Reservations.FirstOrDefault(x => x.Reference == reference));
+    Task<Reservation?> IReservationStore.FindAsync(
+        string reference,
+        CancellationToken ct)
+        => Task.FromResult(
+            Reservations.FirstOrDefault(x => x.Reference == reference));
 
     public void Add(Reservation reservation) => Reservations.Add(reservation);
 
@@ -42,10 +51,13 @@ internal sealed class InMemoryStock : IStockStore, IReservationStore, IWarehouse
     public Task<Warehouse?> FindDefaultAsync(CancellationToken ct = default)
         => Task.FromResult(Warehouses.FirstOrDefault(x => x.IsDefault));
 
-    public Task<IReadOnlyList<Warehouse>> ListAsync(CancellationToken ct = default)
+    public Task<IReadOnlyList<Warehouse>> ListAsync(
+        CancellationToken ct = default)
         => Task.FromResult<IReadOnlyList<Warehouse>>([.. Warehouses]);
 
-    public Task<bool> IsCodeTakenAsync(string code, CancellationToken ct = default)
+    public Task<bool> IsCodeTakenAsync(
+        string code,
+        CancellationToken ct = default)
         => Task.FromResult(Warehouses.Any(x => x.Code == code));
 
     public void Add(Warehouse warehouse) => Warehouses.Add(warehouse);

@@ -1,5 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-
 namespace NovaCore.Inventory.Application.Features.Counts.Commands.RecordCount;
 
 public sealed class RecordCountHandler(
@@ -16,7 +14,7 @@ public sealed class RecordCountHandler(
     }
 
     /// <summary>
-    /// Writes down what was found.
+    /// Writes down what was found
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

@@ -1,6 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-using NovaCore.Inventory.Application.Common;
-
 namespace NovaCore.Inventory.Application.Features.Reservations.Commands.CancelReservation;
 
 public sealed class CancelReservationHandler(

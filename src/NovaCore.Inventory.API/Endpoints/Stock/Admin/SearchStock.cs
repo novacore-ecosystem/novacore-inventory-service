@@ -1,14 +1,24 @@
 using NovaCore.Inventory.Application.Abstractions.Persistence;
-using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Stock.Queries.SearchStock;
 
-namespace NovaCore.Inventory.API.Endpoints.Stock;
+namespace NovaCore.Inventory.API.Endpoints.Stock.Admin;
 
 public sealed class SearchStockEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Search Stock API",
+        "",
+        "## User story",
+        "As a stock manager, I list stock levels across warehouses.",
+        "",
+        "## Notes",
+        "- Requires permission `inventory-stock:view`.",
+        "- Set `lowOnly` true to see only variants at or below their reorder point.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/stock", async (
+        app.MapGet("/admin/stock", async (
             [FromQuery] string? text,
             [FromQuery] Guid? warehouseId,
             [FromQuery] bool? lowOnly,
@@ -27,10 +37,11 @@ public sealed class SearchStockEndpoint : ICarterModule
             var result = await sender.Send(query, ct);
             return ApiResponse<PaginatedResult<StockRow>>.Ok(result);
         })
-        .WithTags("Stock")
+        .WithTags("Stock (Admin)")
         .RequirePermissions(InventoryPermissions.Stock.View)
         .WithSummary("Inventory_SearchStock")
         .WithDisplayName("Search Stock API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<PaginatedResult<StockRow>>>();
     }
 }

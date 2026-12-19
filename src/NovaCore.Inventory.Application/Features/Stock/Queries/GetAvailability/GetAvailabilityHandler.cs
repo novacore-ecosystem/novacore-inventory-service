@@ -1,5 +1,3 @@
-using NovaCore.Inventory.Application.Common;
-
 namespace NovaCore.Inventory.Application.Features.Stock.Queries.GetAvailability;
 
 public sealed class GetAvailabilityHandler(
@@ -10,7 +8,9 @@ public sealed class GetAvailabilityHandler(
         GetAvailabilityQuery request,
         CancellationToken ct = default)
     {
-        var availability = await availabilityReader.ReadAsync(request.VariantIds, ct);
+        var availability = await availabilityReader.ReadAsync(
+            request.VariantIds,
+            ct);
 
         return availability;
     }

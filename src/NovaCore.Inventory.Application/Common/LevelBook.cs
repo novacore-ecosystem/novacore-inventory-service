@@ -1,9 +1,7 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-
 namespace NovaCore.Inventory.Application.Common;
 
 /// <summary>
-/// The levels a change touches, opening the ones that do not exist yet.
+/// The levels a change touches, opening the ones that do not exist yet
 /// </summary>
 internal sealed class LevelBook
 {
@@ -19,7 +17,7 @@ internal sealed class LevelBook
     }
 
     /// <summary>
-    /// Reads the levels of the variants.
+    /// Reads the levels of the variants
     /// </summary>
     /// <param name="stockStore">Store</param>
     /// <param name="variantIds">Variant ids</param>
@@ -38,7 +36,7 @@ internal sealed class LevelBook
     }
 
     /// <summary>
-    /// Takes the level of a variant in a warehouse.
+    /// Takes the level of a variant in a warehouse
     /// </summary>
     /// <param name="warehouseId">Warehouse id</param>
     /// <param name="variantId">Variant id</param>

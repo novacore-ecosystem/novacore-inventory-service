@@ -3,12 +3,12 @@ using Microsoft.EntityFrameworkCore.Design;
 namespace NovaCore.Inventory.Persistence.Engine;
 
 /// <summary>
-/// Builds the context for EF design-time tools.
+/// Builds the context for EF design-time tools
 /// </summary>
 public sealed class InventoryDbContextFactory : IDesignTimeDbContextFactory<InventoryDbContext>
 {
     /// <summary>
-    /// Creates a context without the application host.
+    /// Creates a context without the application host
     /// </summary>
     /// <param name="args">Tool arguments</param>
     /// <returns>The context</returns>

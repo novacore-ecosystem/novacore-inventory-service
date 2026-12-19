@@ -1,5 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-
 namespace NovaCore.Inventory.Application.Features.Counts.Commands.CancelCount;
 
 public sealed class CancelCountHandler(
@@ -16,7 +14,7 @@ public sealed class CancelCountHandler(
     }
 
     /// <summary>
-    /// Drops an open count.
+    /// Drops an open count
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

@@ -1,5 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-
 namespace NovaCore.Inventory.Application.Features.Warehouses.Commands.UpdateWarehouse;
 
 public sealed class UpdateWarehouseHandler(
@@ -16,7 +14,7 @@ public sealed class UpdateWarehouseHandler(
     }
 
     /// <summary>
-    /// Applies the change; naming a new default takes it from the old one.
+    /// Applies the change; naming a new default takes it from the old one
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Always true</returns>

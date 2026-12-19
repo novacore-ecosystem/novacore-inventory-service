@@ -1,4 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
 using NovaCore.Inventory.Application.Features.Warehouses.Common;
 
 namespace NovaCore.Inventory.Application.Features.Warehouses.Queries.GetWarehouses;

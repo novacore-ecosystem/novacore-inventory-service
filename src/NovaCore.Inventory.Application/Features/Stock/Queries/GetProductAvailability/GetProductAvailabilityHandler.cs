@@ -1,6 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-using NovaCore.Inventory.Application.Common;
-
 namespace NovaCore.Inventory.Application.Features.Stock.Queries.GetProductAvailability;
 
 public sealed class GetProductAvailabilityHandler(
@@ -19,7 +16,9 @@ public sealed class GetProductAvailabilityHandler(
             return single[variantId];
         }
 
-        var items = await stockStore.ListItemsByProductAsync(request.ProductId, ct);
+        var items = await stockStore.ListItemsByProductAsync(
+            request.ProductId,
+            ct);
         if (items.Count == 0) return new Availability(true, 0);
 
         var variantIds = items

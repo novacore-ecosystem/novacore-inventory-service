@@ -1,23 +1,23 @@
 namespace NovaCore.Inventory.Domain.Stock;
 
 /// <summary>
-/// Quantity of one variant in one warehouse.
+/// Quantity of one variant in one warehouse
 /// </summary>
 public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Warehouse.</summary>
+    /// <summary>Warehouse</summary>
     public Guid WarehouseId { get; private set; }
-    /// <summary>Variant.</summary>
+    /// <summary>Variant</summary>
     public Guid VariantId { get; private set; }
-    /// <summary>Quantity physically there.</summary>
+    /// <summary>Quantity physically there</summary>
     public int OnHand { get; private set; }
-    /// <summary>Quantity set aside for buyers.</summary>
+    /// <summary>Quantity set aside for buyers</summary>
     public int Reserved { get; private set; }
-    /// <summary>Quantity at which to restock; zero for never.</summary>
+    /// <summary>Quantity at which to restock; zero for never</summary>
     public int ReorderPoint { get; private set; }
-    /// <summary>Quantity that can still be sold.</summary>
+    /// <summary>Quantity that can still be sold</summary>
     public int Available => Math.Max(OnHand - Reserved, 0);
-    /// <summary>Whether it is time to restock.</summary>
+    /// <summary>Whether it is time to restock</summary>
     public bool IsLow => ReorderPoint > 0 && Available <= ReorderPoint;
 
     private StockLevel()
@@ -25,7 +25,7 @@ public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Creates an empty level.
+    /// Creates an empty level
     /// </summary>
     /// <param name="warehouseId">Warehouse id</param>
     /// <param name="variantId">Variant id</param>
@@ -41,7 +41,7 @@ public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
         };
 
     /// <summary>
-    /// Sets when to restock.
+    /// Sets when to restock
     /// </summary>
     /// <param name="reorderPoint">Reorder point</param>
     public void SetReorderPoint(int reorderPoint)
@@ -54,10 +54,10 @@ public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
 
     #region Movements
 
-    // Every change of a quantity returns the ledger entry that describes it.
+    // Every change of a quantity returns the ledger entry that describes it
 
     /// <summary>
-    /// Takes goods in.
+    /// Takes goods in
     /// </summary>
     /// <param name="type">Receipt, transfer in or return</param>
     /// <param name="quantity">Quantity</param>
@@ -79,7 +79,7 @@ public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Sends goods out that nobody set aside.
+    /// Sends goods out that nobody set aside
     /// </summary>
     /// <param name="type">Issue, sale or transfer out</param>
     /// <param name="quantity">Quantity</param>
@@ -102,7 +102,7 @@ public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Corrects the quantity to match reality.
+    /// Corrects the quantity to match reality
     /// </summary>
     /// <param name="type">Adjustment or count</param>
     /// <param name="change">Signed change</param>
@@ -126,7 +126,7 @@ public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Sets goods aside.
+    /// Sets goods aside
     /// </summary>
     /// <param name="quantity">Quantity</param>
     /// <param name="context">What caused it</param>
@@ -147,7 +147,7 @@ public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Puts goods that were set aside back on sale.
+    /// Puts goods that were set aside back on sale
     /// </summary>
     /// <param name="quantity">Quantity</param>
     /// <param name="context">What caused it</param>
@@ -168,7 +168,7 @@ public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Sends out goods that were set aside.
+    /// Sends out goods that were set aside
     /// </summary>
     /// <param name="quantity">Quantity</param>
     /// <param name="context">What caused it</param>
@@ -192,7 +192,7 @@ public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
     #endregion
 
     /// <summary>
-    /// Refuses a quantity below one.
+    /// Refuses a quantity below one
     /// </summary>
     /// <param name="quantity">Quantity</param>
     private static void EnsurePositive(int quantity)
@@ -202,7 +202,7 @@ public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Refuses taking more than is free.
+    /// Refuses taking more than is free
     /// </summary>
     /// <param name="quantity">Quantity</param>
     private void EnsureAvailable(int quantity)
@@ -212,7 +212,7 @@ public sealed class StockLevel : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Refuses taking more than is set aside.
+    /// Refuses taking more than is set aside
     /// </summary>
     /// <param name="quantity">Quantity</param>
     private void EnsureReserved(int quantity)

@@ -1,24 +1,24 @@
 namespace NovaCore.Inventory.Domain.Reservations;
 
 /// <summary>
-/// Stock held for one buyer under a reference, usually an order id.
+/// Stock held for one buyer under a reference, usually an order id
 /// </summary>
 public sealed class Reservation : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest reference.</summary>
+    /// <summary>Longest reference</summary>
     public const int MaxReferenceLength = 100;
-    /// <summary>Longest reason.</summary>
+    /// <summary>Longest reason</summary>
     public const int MaxReasonLength = 500;
 
-    /// <summary>Who the stock is held for.</summary>
+    /// <summary>Who the stock is held for</summary>
     public string Reference { get; private set; } = string.Empty;
-    /// <summary>State of the hold.</summary>
+    /// <summary>State of the hold</summary>
     public ReservationStatus Status { get; private set; }
-    /// <summary>Why it is in this state.</summary>
+    /// <summary>Why it is in this state</summary>
     public string Reason { get; private set; } = string.Empty;
-    /// <summary>When it stopped holding stock.</summary>
+    /// <summary>When it stopped holding stock</summary>
     public DateTime? ClosedAt { get; private set; }
-    /// <summary>Quantities held, empty when nothing is counted.</summary>
+    /// <summary>Quantities held, empty when nothing is counted</summary>
     public ICollection<ReservationLine> Lines { get; private set; } = [];
 
     private Reservation()
@@ -27,10 +27,10 @@ public sealed class Reservation : AggregateRoot<Guid>, IAuditable
 
     #region Lifecycle
 
-    // Held, then either sold or released; a failed hold can be tried again.
+    // Held, then either sold or released; a failed hold can be tried again
 
     /// <summary>
-    /// Creates a hold that has nothing yet.
+    /// Creates a hold that has nothing yet
     /// </summary>
     /// <param name="reference">Reference</param>
     /// <returns>The reservation</returns>
@@ -46,7 +46,7 @@ public sealed class Reservation : AggregateRoot<Guid>, IAuditable
         };
 
     /// <summary>
-    /// Records what was set aside.
+    /// Records what was set aside
     /// </summary>
     /// <param name="allocations">Allocations</param>
     public void Hold(IReadOnlyList<Allocation> allocations)
@@ -60,7 +60,7 @@ public sealed class Reservation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Records that the stock was not there.
+    /// Records that the stock was not there
     /// </summary>
     /// <param name="reason">Reason</param>
     /// <param name="at">When</param>
@@ -76,7 +76,7 @@ public sealed class Reservation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Records that the stock left.
+    /// Records that the stock left
     /// </summary>
     /// <param name="at">When</param>
     public void Consume(DateTime at)
@@ -91,7 +91,7 @@ public sealed class Reservation : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Ends the hold, or records that the sale was undone.
+    /// Ends the hold, or records that the sale was undone
     /// </summary>
     /// <param name="reason">Reason</param>
     /// <param name="at">When</param>
@@ -106,7 +106,7 @@ public sealed class Reservation : AggregateRoot<Guid>, IAuditable
     #endregion
 
     /// <summary>
-    /// Moves to a state that holds nothing.
+    /// Moves to a state that holds nothing
     /// </summary>
     /// <param name="status">Status</param>
     /// <param name="reason">Reason</param>
@@ -117,7 +117,9 @@ public sealed class Reservation : AggregateRoot<Guid>, IAuditable
         DateTime at)
     {
         var text = reason?.Trim() ?? string.Empty;
-        Reason = text.Length > MaxReasonLength ? text[..MaxReasonLength] : text;
+        Reason = text.Length > MaxReasonLength
+            ? text[..MaxReasonLength]
+            : text;
         Status = status;
         ClosedAt = at;
     }

@@ -9,8 +9,8 @@ using NovaCore.Inventory.DbMigrator.Hosting;
 using NovaCore.Inventory.Infrastructure.Tenancy;
 using NovaCore.Inventory.Persistence.Engine;
 
-var environmentName = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT") ?? "Production";
-var configuration = await ConfigurationEngine.BuildConfigurationAsync(environmentName);
+var environmentName = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT") ?? "Development";
+var configuration = ConfigurationEngine.BuildConfiguration(environmentName);
 var services = ConfigurationEngine.BuildServices(configuration);
 services.AddMigration(
     new ConfigurationMigrationSettings(configuration),
@@ -25,7 +25,10 @@ services.AddMigration(
                 tenantId,
                 async (scope, token) =>
                 {
-                    await scope.GetRequiredService<InventoryDbContext>().Database.MigrateAsync(token);
+                    await scope
+                        .GetRequiredService<InventoryDbContext>()
+                        .Database
+                        .MigrateAsync(token);
                     await EnsureDefaultWarehouseAsync(scope, token);
                 },
                 ct);
@@ -35,7 +38,8 @@ services.AddMigration(
 
 await using var provider = services.BuildServiceProvider();
 var logger = provider.GetRequiredService<ILogger<Program>>();
-logger.LogInformation("Inventory.DbMigrator starting (environment: {Environment})", environmentName);
+logger.LogInformation("Inventory.DbMigrator starting (environment: {Environment})",
+    environmentName);
 
 if (!await provider.RunMigrationsAsync())
 {
@@ -47,7 +51,7 @@ logger.LogInformation("Inventory.DbMigrator completed");
 return 0;
 
 /// <summary>
-/// Gives the database the warehouse everything falls back to.
+/// Gives the database the warehouse everything falls back to
 /// </summary>
 /// <param name="scope">Services of the tenant</param>
 static async Task EnsureDefaultWarehouseAsync(

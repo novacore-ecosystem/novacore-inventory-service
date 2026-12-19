@@ -2,7 +2,8 @@ using NovaCore.BuildingBlock.Persistence.Ef.DbContext;
 
 namespace NovaCore.Inventory.Persistence.Engine;
 
-public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> options)
+public sealed class InventoryDbContext(
+    DbContextOptions<InventoryDbContext> options)
     : DbContextBase(options)
 {
     public DbSet<Warehouse> Warehouses { get; set; } = null!;

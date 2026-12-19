@@ -10,9 +10,10 @@ using NovaCore.Inventory.Domain.Stock;
 namespace NovaCore.Inventory.API.Grpc;
 
 /// <summary>
-/// Answers other services about stock and takes it for them.
+/// Answers other services about stock and takes it for them
 /// </summary>
-public sealed class InventoryGrpcServiceImpl(ISender sender) : InventoryGrpcService.InventoryGrpcServiceBase
+public sealed class InventoryGrpcServiceImpl(
+    ISender sender) : InventoryGrpcService.InventoryGrpcServiceBase
 {
     public override async Task<GetProductStockResponse> GetProductStock(
         GetProductStockRequest request,
@@ -92,19 +93,27 @@ public sealed class InventoryGrpcServiceImpl(ISender sender) : InventoryGrpcServ
         RestockStockRequest request,
         ServerCallContext context)
     {
-        var command = new CancelReservationCommand(request.DeductionId, request.Reason);
+        var command = new CancelReservationCommand(
+            request.DeductionId,
+            request.Reason);
         await sender.Send(command, context.CancellationToken);
 
-        return new RestockStockResponse { Success = true };
+        return new RestockStockResponse
+        {
+            Success = true,
+        };
     }
 
     /// <summary>
-    /// Reads an id sent as text.
+    /// Reads an id sent as text
     /// </summary>
     /// <param name="value">Text</param>
     /// <returns>The id</returns>
     private static Guid ToId(string value)
         => Guid.TryParse(value, out var id)
             ? id
-            : throw new RpcException(new Status(StatusCode.InvalidArgument, $"'{value}' is not an id."));
+            : throw new RpcException(
+                new Status(
+                    StatusCode.InvalidArgument,
+                    $"'{value}' is not an id."));
 }

@@ -8,7 +8,8 @@ public sealed class StockItemComponentConfig : IEntityTypeConfiguration<StockIte
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
         builder.HasIndex(x => x.ComponentVariantId);

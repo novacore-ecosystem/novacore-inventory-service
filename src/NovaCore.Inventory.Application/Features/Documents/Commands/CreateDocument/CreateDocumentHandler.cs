@@ -1,4 +1,3 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
 using NovaCore.Inventory.Application.Features.Documents.Common;
 
 namespace NovaCore.Inventory.Application.Features.Documents.Commands.CreateDocument;
@@ -20,7 +19,7 @@ public sealed class CreateDocumentHandler(
     }
 
     /// <summary>
-    /// Drafts the document and posts it when asked to.
+    /// Drafts the document and posts it when asked to
     /// </summary>
     /// <param name="request">Input of request</param>
     /// <returns>Id of the document</returns>

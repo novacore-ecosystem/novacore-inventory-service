@@ -8,22 +8,27 @@ public sealed class WarehouseConfig : IEntityTypeConfiguration<Warehouse>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Id)
+        builder
+            .Property(x => x.Id)
             .ValueGeneratedNever();
 
-        builder.Property(x => x.Code)
+        builder
+            .Property(x => x.Code)
             .HasMaxLength(Warehouse.MaxCodeLength)
             .IsRequired();
 
-        builder.Property(x => x.Name)
+        builder
+            .Property(x => x.Name)
             .HasMaxLength(Warehouse.MaxNameLength)
             .IsRequired();
 
-        builder.Property(x => x.Address)
+        builder
+            .Property(x => x.Address)
             .HasMaxLength(Warehouse.MaxAddressLength)
             .IsRequired();
 
-        builder.HasIndex(x => x.Code)
+        builder
+            .HasIndex(x => x.Code)
             .IsUnique();
 
         builder.ConfigureCommonFields();

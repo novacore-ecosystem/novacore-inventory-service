@@ -1,9 +1,7 @@
-using NovaCore.Inventory.Application.Abstractions.Persistence;
-using NovaCore.Inventory.Persistence.Engine;
-
 namespace NovaCore.Inventory.Persistence.Contexts.Stores;
 
-public sealed class StockStore(InventoryDbContext context) : IStockStore, IPersistenceService
+public sealed class StockStore(
+    InventoryDbContext context) : IStockStore, IPersistenceService
 {
     public async Task<IReadOnlyList<StockItem>> ListItemsAsync(
         IReadOnlyCollection<Guid> variantIds,
@@ -52,12 +50,10 @@ public sealed class StockStore(InventoryDbContext context) : IStockStore, IPersi
     {
         context.StockItems.Add(item);
     }
-
     public void Add(StockLevel level)
     {
         context.StockLevels.Add(level);
     }
-
     public void Add(StockMovement movement)
     {
         context.StockMovements.Add(movement);

@@ -1,14 +1,24 @@
 using NovaCore.Inventory.Application.Abstractions.Persistence;
-using NovaCore.Inventory.Application.Common.Permissions;
 using NovaCore.Inventory.Application.Features.Stock.Queries.SearchMovements;
 
-namespace NovaCore.Inventory.API.Endpoints.Stock;
+namespace NovaCore.Inventory.API.Endpoints.Stock.Admin;
 
 public sealed class SearchMovementsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Search Movements API",
+        "",
+        "## User story",
+        "As a stock manager, I review the history of stock movements.",
+        "",
+        "## Notes",
+        "- Requires permission `inventory-stock:view`.",
+        "- Filter by `variantId`, `warehouseId`, `type` and `reference`. `page` starts at 1.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/stock/movements", async (
+        app.MapGet("/admin/stock/movements", async (
             [FromQuery] Guid? variantId,
             [FromQuery] Guid? warehouseId,
             [FromQuery] string? reference,
@@ -27,10 +37,11 @@ public sealed class SearchMovementsEndpoint : ICarterModule
             var result = await sender.Send(query, ct);
             return ApiResponse<PaginatedResult<MovementDto>>.Ok(result);
         })
-        .WithTags("Stock")
+        .WithTags("Stock (Admin)")
         .RequirePermissions(InventoryPermissions.Stock.View)
         .WithSummary("Inventory_SearchMovements")
         .WithDisplayName("Search Movements API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<PaginatedResult<MovementDto>>>();
     }
 }

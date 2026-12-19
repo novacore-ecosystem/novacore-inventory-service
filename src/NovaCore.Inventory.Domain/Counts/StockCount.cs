@@ -1,29 +1,29 @@
 namespace NovaCore.Inventory.Domain.Counts;
 
 /// <summary>
-/// Checking what is really in a warehouse.
+/// Checking what is really in a warehouse
 /// </summary>
 /// <remarks>
 /// Differences are measured against the quantity at the start, so sales made while counting stay.
 /// </remarks>
 public sealed class StockCount : AggregateRoot<Guid>, IAuditable
 {
-    /// <summary>Longest number.</summary>
+    /// <summary>Longest number</summary>
     public const int MaxNumberLength = 50;
-    /// <summary>Longest note.</summary>
+    /// <summary>Longest note</summary>
     public const int MaxNoteLength = 500;
 
-    /// <summary>Unique number.</summary>
+    /// <summary>Unique number</summary>
     public string Number { get; private set; } = string.Empty;
-    /// <summary>Warehouse being counted.</summary>
+    /// <summary>Warehouse being counted</summary>
     public Guid WarehouseId { get; private set; }
-    /// <summary>Where it is in its life.</summary>
+    /// <summary>Where it is in its life</summary>
     public CountStatus Status { get; private set; }
-    /// <summary>Free text.</summary>
+    /// <summary>Free text</summary>
     public string Note { get; private set; } = string.Empty;
-    /// <summary>When the differences were applied.</summary>
+    /// <summary>When the differences were applied</summary>
     public DateTime? CompletedAt { get; private set; }
-    /// <summary>What is counted.</summary>
+    /// <summary>What is counted</summary>
     public ICollection<StockCountLine> Lines { get; private set; } = [];
 
     private StockCount()
@@ -32,10 +32,10 @@ public sealed class StockCount : AggregateRoot<Guid>, IAuditable
 
     #region Lifecycle
 
-    // Opened with the quantities on record, filled in, then completed or cancelled.
+    // Opened with the quantities on record, filled in, then completed or cancelled
 
     /// <summary>
-    /// Opens a count.
+    /// Opens a count
     /// </summary>
     /// <param name="warehouseId">Warehouse</param>
     /// <param name="note">Note</param>
@@ -70,7 +70,7 @@ public sealed class StockCount : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Writes down what was found for a variant.
+    /// Writes down what was found for a variant
     /// </summary>
     /// <param name="variantId">Variant id</param>
     /// <param name="counted">Quantity found</param>
@@ -85,7 +85,7 @@ public sealed class StockCount : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Closes the count so its differences can be applied.
+    /// Closes the count so its differences can be applied
     /// </summary>
     /// <param name="at">When</param>
     public void Complete(DateTime at)
@@ -99,7 +99,7 @@ public sealed class StockCount : AggregateRoot<Guid>, IAuditable
     }
 
     /// <summary>
-    /// Gives the count up.
+    /// Gives the count up
     /// </summary>
     public void Cancel()
     {
@@ -110,7 +110,7 @@ public sealed class StockCount : AggregateRoot<Guid>, IAuditable
     #endregion
 
     /// <summary>
-    /// Stops changes to a closed count.
+    /// Stops changes to a closed count
     /// </summary>
     private void EnsureOpen()
     {

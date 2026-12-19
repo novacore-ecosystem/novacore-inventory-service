@@ -3,7 +3,7 @@ namespace NovaCore.Inventory.Application.Abstractions.Persistence;
 public interface IInventoryReadService
 {
     /// <summary>
-    /// Lists quantities per variant and warehouse.
+    /// Lists quantities per variant and warehouse
     /// </summary>
     /// <param name="filter">Filter</param>
     /// <returns>A page of rows</returns>
@@ -12,7 +12,7 @@ public interface IInventoryReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists ledger entries, newest first.
+    /// Lists ledger entries, newest first
     /// </summary>
     /// <param name="filter">Filter</param>
     /// <returns>A page of entries</returns>
@@ -21,7 +21,7 @@ public interface IInventoryReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists documents with their lines, newest first.
+    /// Lists documents with their lines, newest first
     /// </summary>
     /// <param name="filter">Filter</param>
     /// <returns>A page of documents</returns>
@@ -30,7 +30,7 @@ public interface IInventoryReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists counts with their lines, newest first.
+    /// Lists counts with their lines, newest first
     /// </summary>
     /// <param name="filter">Filter</param>
     /// <returns>A page of counts</returns>
