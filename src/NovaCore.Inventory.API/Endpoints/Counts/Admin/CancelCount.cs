@@ -11,7 +11,7 @@ public sealed class CancelCountEndpoint : ICarterModule
         "As a stock manager, I cancel a stock count that I no longer want to apply.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:manage`.",
+        "- Requires permission `inventory-service:stocks:manage`.",
         "- Route values: `id`.",
         "- A count that is already completed or cancelled cannot be cancelled again.",
     ];

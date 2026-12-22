@@ -11,7 +11,7 @@ public sealed class CancelDocumentEndpoint : ICarterModule
         "As a stock manager, I cancel a draft stock document.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:manage`.",
+        "- Requires permission `inventory-service:stocks:manage`.",
         "- Route values: `id`.",
         "- A document that is already confirmed or cancelled cannot be cancelled.",
     ];

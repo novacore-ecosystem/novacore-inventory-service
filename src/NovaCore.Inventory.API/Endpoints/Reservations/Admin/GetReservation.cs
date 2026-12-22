@@ -13,7 +13,7 @@ public sealed class GetReservationEndpoint : ICarterModule
         "As an order service, I read a reservation by its reference.",
         "",
         "## Notes",
-        "- Requires permission `inventory-reservation:view`.",
+        "- Requires permission `inventory-service:reservations:view`.",
         "- Route values: `reference`.",
     ];
 

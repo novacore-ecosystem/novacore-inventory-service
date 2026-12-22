@@ -12,7 +12,7 @@ public sealed class SearchStockEndpoint : ICarterModule
         "As a stock manager, I list stock levels across warehouses.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:view`.",
+        "- Requires permission `inventory-service:stocks:view`.",
         "- Set `lowOnly` true to see only variants at or below their reorder point.",
     ];
 

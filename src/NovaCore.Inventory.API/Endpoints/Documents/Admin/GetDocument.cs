@@ -12,7 +12,7 @@ public sealed class GetDocumentEndpoint : ICarterModule
         "As a stock manager, I read one stock document with its lines.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:view`.",
+        "- Requires permission `inventory-service:stocks:view`.",
         "- Route values: `id`.",
     ];
 

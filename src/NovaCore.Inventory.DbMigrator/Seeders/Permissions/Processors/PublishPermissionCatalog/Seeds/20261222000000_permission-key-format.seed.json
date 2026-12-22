@@ -1,0 +1,22 @@
+{
+  "added": [
+    { "key": "inventory-service:warehouses:view", "group": "inventory-warehouse", "providers": ["Role","User"] },
+    { "key": "inventory-service:warehouses:manage", "group": "inventory-warehouse", "providers": ["Role","User"] },
+    { "key": "inventory-service:stocks:view", "group": "inventory-stock", "providers": ["Role","User"] },
+    { "key": "inventory-service:stocks:manage", "group": "inventory-stock", "providers": ["Role","User"] },
+    { "key": "inventory-service:reservations:view", "group": "inventory-reservation", "providers": ["Role","User"] },
+    { "key": "inventory-service:reservations:manage", "group": "inventory-reservation", "providers": ["Role","User"] },
+    { "key": "inventory-service:dead-letters:view", "group": "inventory-dead-letter", "providers": ["Role","User"] },
+    { "key": "inventory-service:dead-letters:manage", "group": "inventory-dead-letter", "providers": ["Role","User"] }
+  ],
+  "removed": [
+    "inventory-warehouse:view",
+    "inventory-warehouse:manage",
+    "inventory-stock:view",
+    "inventory-stock:manage",
+    "inventory-reservation:view",
+    "inventory-reservation:manage",
+    "inventory-dead-letter:view",
+    "inventory-dead-letter:manage"
+  ]
+}

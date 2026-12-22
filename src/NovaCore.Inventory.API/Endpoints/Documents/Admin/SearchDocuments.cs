@@ -14,7 +14,7 @@ public sealed class SearchDocumentsEndpoint : ICarterModule
         "As a stock manager, I find stock documents by type, status and warehouse.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:view`.",
+        "- Requires permission `inventory-service:stocks:view`.",
         "- `page` starts at 1.",
         "",
         "## Values",

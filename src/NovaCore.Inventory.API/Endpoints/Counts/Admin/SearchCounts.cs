@@ -14,7 +14,7 @@ public sealed class SearchCountsEndpoint : ICarterModule
         "As a stock manager, I find stock counts by warehouse and status.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:view`.",
+        "- Requires permission `inventory-service:stocks:view`.",
         "- `page` starts at 1.",
         "",
         "## Values",

@@ -11,7 +11,7 @@ public sealed class GetVariantStockEndpoint : ICarterModule
         "As a stock manager, I see the stock of one variant in every warehouse.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:view`.",
+        "- Requires permission `inventory-service:stocks:view`.",
         "- Route values: `variantId`.",
     ];
 

@@ -17,7 +17,7 @@ public sealed class CreateWarehouseEndpoint : ICarterModule
         "As a stock manager, I add a warehouse.",
         "",
         "## Notes",
-        "- Requires permission `inventory-warehouse:manage`.",
+        "- Requires permission `inventory-service:warehouses:manage`.",
         "- `code` must be unique (409 when taken); the code, name and address have length limits.",
     ];
 
