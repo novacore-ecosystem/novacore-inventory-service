@@ -13,7 +13,7 @@ public sealed class ListWarehousesEndpoint : ICarterModule
         "As a stock manager, I list the warehouses.",
         "",
         "## Notes",
-        "- Requires permission `inventory-warehouse:view`.",
+        "- Requires permission `inventory-service:warehouses:view`.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

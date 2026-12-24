@@ -16,7 +16,7 @@ public sealed class StartCountEndpoint : ICarterModule
         "As a stock manager, I open a stock count for a warehouse.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:manage`.",
+        "- Requires permission `inventory-service:stocks:manage`.",
         "- `variantIds` limits the count to those variants; leave it empty to count everything stocked there. `note` has a length limit.",
     ];
 

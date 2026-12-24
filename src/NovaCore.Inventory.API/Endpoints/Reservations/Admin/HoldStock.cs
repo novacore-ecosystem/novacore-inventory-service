@@ -18,7 +18,7 @@ public sealed class HoldStockEndpoint : ICarterModule
         "As an order service, I set stock aside for an order.",
         "",
         "## Notes",
-        "- Requires permission `inventory-reservation:manage`.",
+        "- Requires permission `inventory-service:reservations:manage`.",
         "- `reference` identifies the hold (for example the order number). Repeating the call for a reference that is active or consumed changes nothing.",
         "- When any item is short, nothing is held and the response lists the shortages. A reference that was released cannot be held again.",
     ];

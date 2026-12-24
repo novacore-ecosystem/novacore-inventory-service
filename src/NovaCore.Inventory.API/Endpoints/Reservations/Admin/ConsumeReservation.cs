@@ -12,7 +12,7 @@ public sealed class ConsumeReservationEndpoint : ICarterModule
         "As an order service, I turn a reservation into a sale once the order is fulfilled.",
         "",
         "## Notes",
-        "- Requires permission `inventory-reservation:manage`.",
+        "- Requires permission `inventory-service:reservations:manage`.",
         "- Route values: `reference`.",
         "- `reference` is the key used when the stock was held. Only an active reservation can be consumed (409 otherwise).",
     ];

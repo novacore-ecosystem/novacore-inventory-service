@@ -13,7 +13,7 @@ public sealed class RecordCountEndpoint : ICarterModule
         "As a stock manager, I enter counted quantities into an open count.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:manage`.",
+        "- Requires permission `inventory-service:stocks:manage`.",
         "- Route values: `id`.",
         "- `lines` is required and each item is `variantId` and `counted` (not negative). The variant must be part of the count.",
     ];

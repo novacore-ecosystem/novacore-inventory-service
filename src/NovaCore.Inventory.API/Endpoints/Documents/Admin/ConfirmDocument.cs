@@ -11,7 +11,7 @@ public sealed class ConfirmDocumentEndpoint : ICarterModule
         "As a stock manager, I confirm a draft document so it moves the stock.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:manage`.",
+        "- Requires permission `inventory-service:stocks:manage`.",
         "- Route values: `id`.",
         "- A document that is already confirmed or cancelled cannot be confirmed.",
     ];

@@ -11,7 +11,7 @@ public sealed class CompleteCountEndpoint : ICarterModule
         "As a stock manager, I finish a stock count so the counted quantities correct the stock.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:manage`.",
+        "- Requires permission `inventory-service:stocks:manage`.",
         "- Route values: `id`.",
         "- At least one line must have been counted. A count that is already completed or cancelled cannot be completed.",
     ];

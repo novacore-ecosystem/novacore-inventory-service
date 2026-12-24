@@ -18,7 +18,7 @@ public sealed class UpdateWarehouseEndpoint : ICarterModule
         "As a stock manager, I change a warehouse's name, address, active state or default flag.",
         "",
         "## Notes",
-        "- Requires permission `inventory-warehouse:manage`.",
+        "- Requires permission `inventory-service:warehouses:manage`.",
         "- Route values: `id`.",
         "- The default warehouse must stay active, and another warehouse must be named default before this one stops being default.",
     ];

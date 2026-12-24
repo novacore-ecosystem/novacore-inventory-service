@@ -12,7 +12,7 @@ public sealed class SearchMovementsEndpoint : ICarterModule
         "As a stock manager, I review the history of stock movements.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:view`.",
+        "- Requires permission `inventory-service:stocks:view`.",
         "- Filter by `variantId`, `warehouseId`, `type` and `reference`. `page` starts at 1.",
     ];
 

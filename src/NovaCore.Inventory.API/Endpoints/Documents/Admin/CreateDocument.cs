@@ -20,7 +20,7 @@ public sealed class CreateDocumentEndpoint : ICarterModule
         "As a stock manager, I record goods coming in, going out, moving between warehouses or being adjusted.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:manage`.",
+        "- Requires permission `inventory-service:stocks:manage`.",
         "- `lines` needs at least one item, each variant once. Quantities must be at least 1; only an adjustment may be negative.",
         "- A transfer needs `targetWarehouseId` different from `warehouseId`; other types must not have one.",
         "- Send `confirm` true to apply the document at once, otherwise it stays a draft.",

@@ -15,7 +15,7 @@ public sealed class SetReorderPointEndpoint : ICarterModule
         "As a stock manager, I set the stock level at which a variant counts as low in a warehouse.",
         "",
         "## Notes",
-        "- Requires permission `inventory-stock:manage`.",
+        "- Requires permission `inventory-service:stocks:manage`.",
         "- Route values: `variantId`.",
         "- `reorderPoint` cannot be negative.",
     ];
