@@ -17,6 +17,7 @@ using NovaCore.Inventory.Infrastructure.Tenancy;
 using NovaCore.Inventory.Persistence;
 
 using Serilog;
+using Serilog.Events;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,6 +43,10 @@ builder.Host.UseSerilog((context, config) => config
         context.Configuration
             .GetSection("Logging:App")
             .Get<AppLoggingOptions>())
+    // Request pipeline, EF commands and HTTP client chatter drown out the service logs
+    .MinimumLevel.Override("Microsoft.AspNetCore", LogEventLevel.Warning)
+    .MinimumLevel.Override("Microsoft.EntityFrameworkCore", LogEventLevel.Warning)
+    .MinimumLevel.Override("System.Net.Http", LogEventLevel.Warning)
     .WriteToSeq(
         context.Configuration
             .GetSection("Logging:Seq")
