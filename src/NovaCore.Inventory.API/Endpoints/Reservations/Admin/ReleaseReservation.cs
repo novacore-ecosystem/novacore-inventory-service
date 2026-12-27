@@ -14,7 +14,7 @@ public sealed class ReleaseReservationEndpoint : ICarterModule
         "As an order service, I give the held stock back, for example when an order is cancelled.",
         "",
         "## Notes",
-        "- Requires permission `inventory-service:reservations:manage`.",
+        "- Requires permission `inventory-service:reservations:release`.",
         "- Route values: `reference`.",
         "- Only an active reservation can be released (409 otherwise). `reason` is optional.",
     ];
@@ -34,7 +34,7 @@ public sealed class ReleaseReservationEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Reservations (Admin)")
-        .RequirePermissions(InventoryPermissions.Reservation.Manage)
+        .RequirePermissions(InventoryPermissions.Reservation.Release)
         .WithSummary("Inventory_ReleaseReservation")
         .WithDisplayName("Release Reservation API")
         .WithDescription(API_DESC.JoinToString("\n"))

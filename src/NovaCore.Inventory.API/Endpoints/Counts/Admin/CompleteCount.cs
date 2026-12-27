@@ -11,7 +11,7 @@ public sealed class CompleteCountEndpoint : ICarterModule
         "As a stock manager, I finish a stock count so the counted quantities correct the stock.",
         "",
         "## Notes",
-        "- Requires permission `inventory-service:stocks:manage`.",
+        "- Requires permission `inventory-service:stocks:confirm`.",
         "- Route values: `id`.",
         "- At least one line must have been counted. A count that is already completed or cancelled cannot be completed.",
     ];
@@ -28,7 +28,7 @@ public sealed class CompleteCountEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Counts (Admin)")
-        .RequirePermissions(InventoryPermissions.Stock.Manage)
+        .RequirePermissions(InventoryPermissions.Stock.Confirm)
         .WithSummary("Inventory_CompleteCount")
         .WithDisplayName("Complete Count API")
         .WithDescription(API_DESC.JoinToString("\n"))

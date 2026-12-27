@@ -17,7 +17,7 @@ public sealed class CreateWarehouseEndpoint : ICarterModule
         "As a stock manager, I add a warehouse.",
         "",
         "## Notes",
-        "- Requires permission `inventory-service:warehouses:manage`.",
+        "- Requires permission `inventory-service:warehouses:create`.",
         "- `code` must be unique (409 when taken); the code, name and address have length limits.",
     ];
 
@@ -36,7 +36,7 @@ public sealed class CreateWarehouseEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Warehouses (Admin)")
-        .RequirePermissions(InventoryPermissions.Warehouse.Manage)
+        .RequirePermissions(InventoryPermissions.Warehouse.Create)
         .WithSummary("Inventory_CreateWarehouse")
         .WithDisplayName("Create Warehouse API")
         .WithDescription(API_DESC.JoinToString("\n"))

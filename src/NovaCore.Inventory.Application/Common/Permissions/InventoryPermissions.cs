@@ -9,24 +9,36 @@ public static class InventoryPermissions
     {
         /// <summary>Read warehouses</summary>
         public const string View = "inventory-service:warehouses:view";
-        /// <summary>Change warehouses</summary>
-        public const string Manage = "inventory-service:warehouses:manage";
+        /// <summary>Create</summary>
+        public const string Create = "inventory-service:warehouses:create";
+        /// <summary>Change</summary>
+        public const string Update = "inventory-service:warehouses:update";
     }
 
     public static class Stock
     {
         /// <summary>Read quantities and the ledger</summary>
         public const string View = "inventory-service:stocks:view";
-        /// <summary>Receive, issue, transfer, adjust and count stock</summary>
-        public const string Manage = "inventory-service:stocks:manage";
+        /// <summary>Create</summary>
+        public const string Create = "inventory-service:stocks:create";
+        /// <summary>Change</summary>
+        public const string Update = "inventory-service:stocks:update";
+        /// <summary>Confirm so the change takes effect</summary>
+        public const string Confirm = "inventory-service:stocks:confirm";
+        /// <summary>Cancel</summary>
+        public const string Cancel = "inventory-service:stocks:cancel";
     }
 
     public static class Reservation
     {
         /// <summary>Read reservations</summary>
         public const string View = "inventory-service:reservations:view";
-        /// <summary>Hold, release and consume stock</summary>
-        public const string Manage = "inventory-service:reservations:manage";
+        /// <summary>Create</summary>
+        public const string Create = "inventory-service:reservations:create";
+        /// <summary>Consume</summary>
+        public const string Consume = "inventory-service:reservations:consume";
+        /// <summary>Release</summary>
+        public const string Release = "inventory-service:reservations:release";
     }
 
     public static class DeadLetter
@@ -34,6 +46,6 @@ public static class InventoryPermissions
         /// <summary>Read events that kept failing</summary>
         public const string View = "inventory-service:dead-letters:view";
         /// <summary>Run failed events again</summary>
-        public const string Manage = "inventory-service:dead-letters:manage";
+        public const string Retry = "inventory-service:dead-letters:retry";
     }
 }

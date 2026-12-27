@@ -18,7 +18,7 @@ public sealed class UpdateWarehouseEndpoint : ICarterModule
         "As a stock manager, I change a warehouse's name, address, active state or default flag.",
         "",
         "## Notes",
-        "- Requires permission `inventory-service:warehouses:manage`.",
+        "- Requires permission `inventory-service:warehouses:update`.",
         "- Route values: `id`.",
         "- The default warehouse must stay active, and another warehouse must be named default before this one stops being default.",
     ];
@@ -41,7 +41,7 @@ public sealed class UpdateWarehouseEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Warehouses (Admin)")
-        .RequirePermissions(InventoryPermissions.Warehouse.Manage)
+        .RequirePermissions(InventoryPermissions.Warehouse.Update)
         .WithSummary("Inventory_UpdateWarehouse")
         .WithDisplayName("Update Warehouse API")
         .WithDescription(API_DESC.JoinToString("\n"))

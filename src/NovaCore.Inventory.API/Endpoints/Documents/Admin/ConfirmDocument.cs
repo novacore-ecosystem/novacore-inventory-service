@@ -11,7 +11,7 @@ public sealed class ConfirmDocumentEndpoint : ICarterModule
         "As a stock manager, I confirm a draft document so it moves the stock.",
         "",
         "## Notes",
-        "- Requires permission `inventory-service:stocks:manage`.",
+        "- Requires permission `inventory-service:stocks:confirm`.",
         "- Route values: `id`.",
         "- A document that is already confirmed or cancelled cannot be confirmed.",
     ];
@@ -28,7 +28,7 @@ public sealed class ConfirmDocumentEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Documents (Admin)")
-        .RequirePermissions(InventoryPermissions.Stock.Manage)
+        .RequirePermissions(InventoryPermissions.Stock.Confirm)
         .WithSummary("Inventory_ConfirmDocument")
         .WithDisplayName("Confirm Document API")
         .WithDescription(API_DESC.JoinToString("\n"))

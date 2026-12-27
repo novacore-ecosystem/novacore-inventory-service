@@ -16,7 +16,7 @@ public sealed class StartCountEndpoint : ICarterModule
         "As a stock manager, I open a stock count for a warehouse.",
         "",
         "## Notes",
-        "- Requires permission `inventory-service:stocks:manage`.",
+        "- Requires permission `inventory-service:stocks:create`.",
         "- `variantIds` limits the count to those variants; leave it empty to count everything stocked there. `note` has a length limit.",
     ];
 
@@ -35,7 +35,7 @@ public sealed class StartCountEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Counts (Admin)")
-        .RequirePermissions(InventoryPermissions.Stock.Manage)
+        .RequirePermissions(InventoryPermissions.Stock.Create)
         .WithSummary("Inventory_StartCount")
         .WithDisplayName("Start Count API")
         .WithDescription(API_DESC.JoinToString("\n"))

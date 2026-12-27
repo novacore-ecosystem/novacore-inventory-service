@@ -12,7 +12,7 @@ public sealed class ConsumeReservationEndpoint : ICarterModule
         "As an order service, I turn a reservation into a sale once the order is fulfilled.",
         "",
         "## Notes",
-        "- Requires permission `inventory-service:reservations:manage`.",
+        "- Requires permission `inventory-service:reservations:consume`.",
         "- Route values: `reference`.",
         "- `reference` is the key used when the stock was held. Only an active reservation can be consumed (409 otherwise).",
     ];
@@ -29,7 +29,7 @@ public sealed class ConsumeReservationEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Reservations (Admin)")
-        .RequirePermissions(InventoryPermissions.Reservation.Manage)
+        .RequirePermissions(InventoryPermissions.Reservation.Consume)
         .WithSummary("Inventory_ConsumeReservation")
         .WithDisplayName("Consume Reservation API")
         .WithDescription(API_DESC.JoinToString("\n"))

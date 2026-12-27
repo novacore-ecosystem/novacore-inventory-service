@@ -11,7 +11,7 @@ public sealed class CancelDocumentEndpoint : ICarterModule
         "As a stock manager, I cancel a draft stock document.",
         "",
         "## Notes",
-        "- Requires permission `inventory-service:stocks:manage`.",
+        "- Requires permission `inventory-service:stocks:cancel`.",
         "- Route values: `id`.",
         "- A document that is already confirmed or cancelled cannot be cancelled.",
     ];
@@ -28,7 +28,7 @@ public sealed class CancelDocumentEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Documents (Admin)")
-        .RequirePermissions(InventoryPermissions.Stock.Manage)
+        .RequirePermissions(InventoryPermissions.Stock.Cancel)
         .WithSummary("Inventory_CancelDocument")
         .WithDisplayName("Cancel Document API")
         .WithDescription(API_DESC.JoinToString("\n"))

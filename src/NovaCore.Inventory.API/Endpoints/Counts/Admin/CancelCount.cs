@@ -11,7 +11,7 @@ public sealed class CancelCountEndpoint : ICarterModule
         "As a stock manager, I cancel a stock count that I no longer want to apply.",
         "",
         "## Notes",
-        "- Requires permission `inventory-service:stocks:manage`.",
+        "- Requires permission `inventory-service:stocks:cancel`.",
         "- Route values: `id`.",
         "- A count that is already completed or cancelled cannot be cancelled again.",
     ];
@@ -28,7 +28,7 @@ public sealed class CancelCountEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Counts (Admin)")
-        .RequirePermissions(InventoryPermissions.Stock.Manage)
+        .RequirePermissions(InventoryPermissions.Stock.Cancel)
         .WithSummary("Inventory_CancelCount")
         .WithDisplayName("Cancel Count API")
         .WithDescription(API_DESC.JoinToString("\n"))

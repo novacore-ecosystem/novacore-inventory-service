@@ -15,7 +15,7 @@ public sealed class SetReorderPointEndpoint : ICarterModule
         "As a stock manager, I set the stock level at which a variant counts as low in a warehouse.",
         "",
         "## Notes",
-        "- Requires permission `inventory-service:stocks:manage`.",
+        "- Requires permission `inventory-service:stocks:update`.",
         "- Route values: `variantId`.",
         "- `reorderPoint` cannot be negative.",
     ];
@@ -36,7 +36,7 @@ public sealed class SetReorderPointEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Stock (Admin)")
-        .RequirePermissions(InventoryPermissions.Stock.Manage)
+        .RequirePermissions(InventoryPermissions.Stock.Update)
         .WithSummary("Inventory_SetReorderPoint")
         .WithDisplayName("Set Reorder Point API")
         .WithDescription(API_DESC.JoinToString("\n"))

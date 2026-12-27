@@ -13,7 +13,7 @@ public sealed class RecordCountEndpoint : ICarterModule
         "As a stock manager, I enter counted quantities into an open count.",
         "",
         "## Notes",
-        "- Requires permission `inventory-service:stocks:manage`.",
+        "- Requires permission `inventory-service:stocks:update`.",
         "- Route values: `id`.",
         "- `lines` is required and each item is `variantId` and `counted` (not negative). The variant must be part of the count.",
     ];
@@ -33,7 +33,7 @@ public sealed class RecordCountEndpoint : ICarterModule
             return ApiResponse<bool>.Ok(true);
         })
         .WithTags("Counts (Admin)")
-        .RequirePermissions(InventoryPermissions.Stock.Manage)
+        .RequirePermissions(InventoryPermissions.Stock.Update)
         .WithSummary("Inventory_RecordCount")
         .WithDisplayName("Record Count API")
         .WithDescription(API_DESC.JoinToString("\n"))

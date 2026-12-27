@@ -1,0 +1,20 @@
+{
+  "added": [
+    { "key": "inventory-service:stocks:create", "group": "inventory-stock", "providers": ["Role", "User"] },
+    { "key": "inventory-service:stocks:update", "group": "inventory-stock", "providers": ["Role", "User"] },
+    { "key": "inventory-service:stocks:confirm", "group": "inventory-stock", "providers": ["Role", "User"] },
+    { "key": "inventory-service:stocks:cancel", "group": "inventory-stock", "providers": ["Role", "User"] },
+    { "key": "inventory-service:reservations:create", "group": "inventory-reservation", "providers": ["Role", "User"] },
+    { "key": "inventory-service:reservations:consume", "group": "inventory-reservation", "providers": ["Role", "User"] },
+    { "key": "inventory-service:reservations:release", "group": "inventory-reservation", "providers": ["Role", "User"] },
+    { "key": "inventory-service:warehouses:create", "group": "inventory-warehouse", "providers": ["Role", "User"] },
+    { "key": "inventory-service:warehouses:update", "group": "inventory-warehouse", "providers": ["Role", "User"] },
+    { "key": "inventory-service:dead-letters:retry", "group": "inventory-dead-letter", "providers": ["Role", "User"] }
+  ],
+  "removed": [
+    "inventory-service:stocks:manage",
+    "inventory-service:reservations:manage",
+    "inventory-service:warehouses:manage",
+    "inventory-service:dead-letters:manage"
+  ]
+}
